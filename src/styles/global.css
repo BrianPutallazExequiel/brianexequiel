@@ -1,0 +1,62 @@
+/* ─── GLOBAL STYLES ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #ffffff;
+  --off-white: #f5f5f7;
+  --light-gray: #f0f0f2;
+  --text-dark: #1d1d1f;
+  --text-mid: #424245;
+  --text-light: #86868b;
+  --blue: #2563eb;
+  --blue-light: #3b82f6;
+  --green: #16a34a;
+  --green-light: #22c55e;
+  --magenta: #c026d3;
+  --orange: #ea580c;
+
+  /* Book page palette */
+  --off: #f0f6fc;
+  --text: #1a3a5c;
+  --mid: #3a6186;
+  --light: #6b93b8;
+  --g: #1a3a5c;
+  --gm: #3a6186;
+  --gl: #6b93b8;
+  --gp: #c2d8ee;
+  --gbg: #daeaf8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--white);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+  50%       { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+}
+
+@keyframes flt {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-7px); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

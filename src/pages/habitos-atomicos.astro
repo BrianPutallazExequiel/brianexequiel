@@ -1,0 +1,592 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NavBook from '../components/NavBook.astro';
+---
+
+<BaseLayout
+  title="Hábitos Atómicos — Resumen Completo · Brian Exequiel"
+  description="Resumen completo de Hábitos Atómicos de James Clear. Todo lo que necesitás saber, sin leer el libro."
+>
+  <NavBook />
+
+  <style>
+    :root {
+      --off: #f0f6fc; --text: #1a3a5c; --mid: #3a6186; --light: #6b93b8;
+      --g: #1a3a5c; --gm: #3a6186; --gl: #6b93b8; --gp: #c2d8ee; --gbg: #daeaf8;
+    }
+    body { color: var(--text); }
+
+    /* HERO */
+    .hero { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:60px; padding:110px 60px 60px; max-width:1200px; margin:0 auto; }
+    .htag { display:inline-flex; align-items:center; gap:8px; background:rgba(37,99,235,.08); border:1px solid rgba(37,99,235,.2); border-radius:100px; padding:7px 16px; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#3a6186; margin-bottom:22px; animation:fadeUp .7s ease forwards; opacity:0; }
+    .hero h1 { font-size:clamp(36px,5vw,64px); font-weight:800; letter-spacing:-.04em; line-height:1.05; margin-bottom:14px; animation:fadeUp .7s ease .1s forwards; opacity:0; }
+    .hero h1 span { color:#2563eb; }
+    .hauth { font-size:15px; color:var(--light); margin-bottom:18px; animation:fadeUp .7s ease .2s forwards; opacity:0; }
+    .hdesc { font-size:16px; font-weight:300; color:var(--mid); line-height:1.75; max-width:480px; margin-bottom:28px; animation:fadeUp .7s ease .3s forwards; opacity:0; }
+    .hmeta { display:flex; gap:10px; flex-wrap:wrap; animation:fadeUp .7s ease .4s forwards; opacity:0; }
+    .chip { background:var(--off); border:1px solid rgba(0,0,0,.07); border-radius:100px; padding:7px 14px; font-size:13px; font-weight:500; color:var(--mid); }
+
+    /* Book 3D */
+    .book-col { display:flex; justify-content:center; align-items:center; animation:fadeUp .8s ease .15s forwards; opacity:0; }
+    .bwrap { position:relative; width:220px; height:310px; perspective:1000px; }
+    .bbadge { position:absolute; background:white; border-radius:12px; padding:9px 12px; box-shadow:0 12px 40px rgba(0,0,0,.12); display:flex; align-items:center; gap:8px; }
+    .bbadge.b1 { bottom:-14px; right:-26px; animation:flt 4s ease-in-out infinite; }
+    .bbadge.b2 { top:8px; right:-34px; animation:flt 4s ease-in-out 2s infinite; }
+    .bbicon { font-size:18px; }
+    .bbnum { font-size:12px; font-weight:800; color:var(--text); display:block; letter-spacing:-.03em; line-height:1.1; }
+    .bblabel { font-size:9px; color:var(--light); display:block; }
+
+    /* PROGRESS */
+    .prog { background:#daeaf8; border-bottom:1px solid rgba(37,99,235,.1); padding:14px 60px; position:sticky; top:64px; z-index:90; }
+    .progin { max-width:900px; margin:0 auto; display:flex; align-items:center; gap:14px; }
+    .proglabel { font-size:11px; font-weight:700; color:#3a6186; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
+    .progbg { flex:1; height:4px; background:rgba(37,99,235,.15); border-radius:100px; overflow:hidden; }
+    .progfill { height:100%; background:linear-gradient(to right,#6b93b8,#2563eb); border-radius:100px; width:0%; transition:width .3s; }
+    .progpct { font-size:12px; font-weight:700; color:#3a6186; min-width:34px; text-align:right; }
+
+    /* TOC */
+    .toc { background:#f0f6fc; padding:60px; }
+    .tocin { max-width:900px; margin:0 auto; }
+    .slabel { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#3a6186; margin-bottom:12px; display:flex; align-items:center; gap:10px; }
+    .slabel::after { content:''; display:inline-block; width:24px; height:2px; background:currentColor; opacity:.4; border-radius:2px; }
+    .stitle { font-size:clamp(24px,3.5vw,36px); font-weight:800; letter-spacing:-.04em; line-height:1.1; color:var(--text); margin-bottom:28px; }
+    .stitle span { color:#2563eb; }
+    .tocgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .toccard { background:white; border:1px solid rgba(0,0,0,.06); border-radius:14px; padding:18px; text-decoration:none; color:inherit; transition:all .25s; display:flex; flex-direction:column; gap:6px; }
+    .toccard:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(26,58,92,.1); }
+    .tnum { font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#6b93b8; }
+    .toccard h4 { font-size:13px; font-weight:700; color:var(--text); letter-spacing:-.02em; line-height:1.3; }
+    .toccard p { font-size:12px; font-weight:300; color:var(--light); line-height:1.5; }
+    .tarr { font-size:12px; color:#3a6186; font-weight:600; margin-top:auto; }
+
+    /* CONTENT */
+    .cwrap { max-width:900px; margin:0 auto; padding:60px 60px 80px; }
+    .chapter { margin-bottom:72px; scroll-margin-top:130px; }
+    .chhead { display:flex; align-items:flex-start; gap:16px; margin-bottom:24px; padding-bottom:20px; border-bottom:2px solid #c2d8ee; }
+    .chicon { font-size:32px; line-height:1; flex-shrink:0; }
+    .chnum { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#6b93b8; margin-bottom:3px; }
+    .chtitle { font-size:clamp(18px,2.8vw,26px); font-weight:800; letter-spacing:-.04em; color:#1a3a5c; line-height:1.2; }
+    .intro { font-size:16px; font-weight:300; color:var(--mid); line-height:1.8; margin-bottom:24px; padding:16px 20px; background:#daeaf8; border-left:3px solid #2563eb; border-radius:0 12px 12px 0; }
+    .chapter p { font-size:15px; font-weight:300; color:var(--mid); line-height:1.8; margin-bottom:16px; }
+    .chapter p strong { font-weight:700; color:var(--text); }
+    .chapter p em { color:#3a6186; font-style:normal; font-weight:600; }
+
+    /* Insight */
+    .ins { background:linear-gradient(135deg,#daeaf8,#e8f2fb); border:1px solid rgba(26,61,43,.12); border-radius:14px; padding:20px 24px; margin:20px 0; display:flex; gap:14px; align-items:flex-start; }
+    .insicon { font-size:20px; flex-shrink:0; margin-top:2px; }
+    .instext { font-size:15px; font-weight:400; color:#1a3a5c; line-height:1.7; }
+    .instext strong { font-weight:700; }
+
+    /* Formula */
+    .formula { background:#1a3a5c; border-radius:14px; padding:20px 26px; margin:20px 0; text-align:center; }
+    .formula p { font-size:16px; font-weight:700; color:white; letter-spacing:-.02em; line-height:1.5; margin:0; }
+    .formula p span { color:var(--gl); }
+
+    /* Quote */
+    .quote { border-left:4px solid #2563eb; padding:16px 22px; margin:20px 0; background:rgba(37,99,235,.05); border-radius:0 12px 12px 0; }
+    .quote p { font-size:17px; font-weight:600; color:#1a3a5c; letter-spacing:-.03em; line-height:1.5; margin:0; font-style:italic; }
+    .quote cite { display:block; margin-top:6px; font-size:12px; color:var(--light); font-style:normal; font-weight:400; }
+
+    /* Warning */
+    .warn { background:#eff6ff; border:1px solid #bfdbfe; border-radius:14px; padding:18px 22px; margin:18px 0; display:flex; gap:12px; }
+    .warn .wicon { font-size:20px; flex-shrink:0; }
+    .warn p { font-size:14px; font-weight:400; color:#1e40af; line-height:1.65; margin:0; }
+    .warn p strong { font-weight:700; color:#1e3a8a; }
+
+    /* Grids */
+    .g2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0; }
+    .g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:18px 0; }
+    .card { background:var(--off); border-radius:12px; padding:16px; border:1px solid rgba(0,0,0,.06); }
+    .card .chead { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+    .card .cicon { font-size:17px; }
+    .card .ctitle { font-size:13px; font-weight:700; color:var(--text); }
+    .card p { font-size:13px; font-weight:300; color:var(--mid); line-height:1.6; margin:0; }
+
+    /* 4 Laws */
+    .laws { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0; }
+    .law { border-radius:14px; padding:20px; }
+    .law.l1 { background:linear-gradient(135deg,#dbeafe,#bfdbfe); }
+    .law.l2 { background:linear-gradient(135deg,#c2d8ee,#a8c8e0); }
+    .law.l3 { background:linear-gradient(135deg,#fae8ff,#f5d0fe); }
+    .law.l4 { background:linear-gradient(135deg,#ffedd5,#fed7aa); }
+    .lnum { font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; opacity:.55; margin-bottom:5px; }
+    .law.l1 .lnum { color:#1d4ed8; } .law.l2 .lnum { color:#1a3a5c; } .law.l3 .lnum { color:#7c3aed; } .law.l4 .lnum { color:#c2410c; }
+    .licon { font-size:28px; margin-bottom:7px; display:block; }
+    .law h4 { font-size:15px; font-weight:800; color:var(--text); letter-spacing:-.03em; margin-bottom:6px; }
+    .law p { font-size:13px; font-weight:300; color:var(--mid); line-height:1.6; margin:0; }
+    .lex { font-size:11px; font-weight:600; color:var(--mid); margin-top:8px; display:block; font-style:italic; }
+    .lbad { margin-top:10px; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--mid); display:block; }
+    .lbad-ex { font-size:11px; font-weight:300; color:var(--mid); display:block; }
+
+    /* Steps */
+    .steps { display:flex; flex-direction:column; gap:10px; margin:18px 0; }
+    .step { display:flex; gap:14px; align-items:flex-start; }
+    .stepn { width:28px; height:28px; border-radius:50%; background:#3a6186; color:white; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0; }
+    .stepc strong { font-size:14px; font-weight:700; color:var(--text); display:block; margin-bottom:3px; padding-top:3px; }
+    .stepc p { font-size:13px; font-weight:300; color:var(--mid); line-height:1.6; margin:0; }
+
+    /* Compare */
+    .cmp2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0; }
+    .cmpbox { border-radius:12px; padding:18px; }
+    .cmpbox.bad  { background:#fff1f2; border:1px solid #fecdd3; }
+    .cmpbox.good { background:#daeaf8; border:1px solid rgba(37,99,235,.2); }
+    .cmplabel { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px; display:block; }
+    .cmpbox.bad  .cmplabel { color:#e11d48; }
+    .cmpbox.good .cmplabel { color:#3a6186; }
+    .cmpbox ul { list-style:none; display:flex; flex-direction:column; gap:7px; }
+    .cmpbox ul li { font-size:13px; font-weight:300; color:var(--mid); display:flex; gap:7px; line-height:1.5; }
+    .cmpbox ul li::before { content:'•'; font-weight:700; flex-shrink:0; }
+    .cmpbox.bad  ul li::before { color:#e11d48; }
+    .cmpbox.good ul li::before { color:#2563eb; }
+
+    /* Table */
+    .tbl { width:100%; border-collapse:collapse; margin:18px 0; border-radius:12px; overflow:hidden; }
+    .tbl th { background:#3a6186; color:white; padding:10px 14px; font-size:12px; font-weight:700; text-align:left; }
+    .tbl td { padding:10px 14px; font-size:13px; color:var(--mid); border-bottom:1px solid rgba(0,0,0,.06); font-weight:300; }
+    .tbl tr:nth-child(even) td { background:var(--gbg); }
+    .tbl tr:last-child td { border-bottom:none; }
+    .tbl td strong { color:var(--text); font-weight:600; }
+
+    /* Subsection */
+    .subsec { margin:28px 0 14px; }
+    .subsec h3 { font-size:17px; font-weight:700; color:var(--text); letter-spacing:-.03em; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+    .subsec h3 .sicon { font-size:18px; }
+
+    /* Pills */
+    .pills { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+    .pill { background:white; border:1px solid rgba(37,99,235,.2); border-radius:100px; padding:6px 14px; font-size:13px; color:#3a6186; font-weight:500; }
+
+    /* Takeaways */
+    .tk { background:#1a3a5c; padding:70px 60px; }
+    .tkin { max-width:900px; margin:0 auto; }
+    .tk .slabel { color:var(--gl); }
+    .tk .slabel::after { background:var(--gl); }
+    .tk .stitle { color:white; }
+    .tk .stitle span { color:var(--gl); }
+    .tkgrid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+    .tkcard { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); border-radius:14px; padding:20px; transition:all .25s; }
+    .tkcard:hover { background:rgba(255,255,255,.12); transform:translateY(-2px); }
+    .tkicon { font-size:24px; margin-bottom:10px; display:block; }
+    .tkcard h4 { font-size:14px; font-weight:700; color:white; letter-spacing:-.02em; margin-bottom:6px; line-height:1.3; }
+    .tkcard p { font-size:12px; font-weight:300; color:rgba(255,255,255,.5); line-height:1.65; margin:0; }
+
+    /* CTA */
+    .cta { background:linear-gradient(140deg,#daeaf8,#c2d8ee,#e8f2fb); padding:70px 60px; text-align:center; }
+    .ctain { max-width:520px; margin:0 auto; }
+    .ctain .slabel { justify-content:center; color:#3a6186; }
+    .ctain .slabel::after { display:none; }
+    .ctain .stitle { text-align:center; max-width:100%; margin:0 auto 14px; }
+    .ctasub { font-size:15px; font-weight:300; color:var(--mid); line-height:1.65; margin-bottom:28px; }
+    .ctabtns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+    .btnp { background:#3a6186; color:white; padding:13px 28px; border-radius:100px; font-size:14px; font-weight:600; text-decoration:none; transition:all .25s; font-family:'Poppins',sans-serif; display:inline-block; }
+    .btnp:hover { background:#1a3a5c; transform:translateY(-2px); box-shadow:0 12px 40px rgba(26,58,92,.3); }
+    .btns { background:white; color:var(--text); padding:13px 28px; border-radius:100px; font-size:14px; font-weight:500; text-decoration:none; transition:all .25s; font-family:'Poppins',sans-serif; display:inline-block; border:1.5px solid rgba(0,0,0,.1); }
+    .btns:hover { border-color:var(--gm); transform:translateY(-2px); }
+
+    /* Footer */
+    footer { background:linear-gradient(135deg,#e8f2fb,#c2d8ee,#daeaf8); padding:34px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; border-top:1px solid rgba(26,61,43,.08); }
+    .flogo { font-size:17px; font-weight:800; color:var(--text); text-decoration:none; letter-spacing:-.04em; }
+    .flogo span { color:#2563eb; }
+    .fcopy { font-size:13px; color:var(--light); }
+    .fback { font-size:14px; font-weight:500; color:#3a6186; text-decoration:none; }
+    .fback:hover { opacity:.7; }
+
+    /* Responsive */
+    @media(max-width:900px){
+      .hero { grid-template-columns:1fr; padding:88px 24px 36px; text-align:center; }
+      .hdesc { max-width:100%; }
+      .hmeta { justify-content:center; }
+      .book-col { display:none; }
+      .prog { padding:13px 24px; }
+      .toc { padding:44px 24px; }
+      .tocgrid { grid-template-columns:1fr 1fr; }
+      .cwrap { padding:44px 24px 60px; }
+      .laws,.g2,.g3,.cmp2,.tkgrid { grid-template-columns:1fr 1fr; }
+      .tk { padding:56px 24px; }
+      .cta { padding:56px 24px; }
+      footer { padding:28px 24px; flex-direction:column; text-align:center; }
+    }
+    @media(max-width:560px){
+      .tocgrid,.laws,.g2,.g3,.cmp2,.tkgrid { grid-template-columns:1fr; }
+    }
+  </style>
+
+  <nav><!-- rendered by NavBook component above --></nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="htag">⚛️ Resumen completo · Brian Exequiel</div>
+      <h1>Hábitos<br><span>Atómicos</span></h1>
+      <p class="hauth">James Clear · Desarrollo personal & Productividad</p>
+      <p class="hdesc">El sistema completo para construir buenos hábitos, eliminar los malos y dominar los pequeños comportamientos que llevan al éxito extraordinario. Todo lo que necesitás saber, sin leer el libro.</p>
+      <div class="hmeta">
+        <span class="chip">⏱ 30 min de lectura</span>
+        <span class="chip">📖 128 páginas resumidas</span>
+        <span class="chip">🧠 12 capítulos completos</span>
+      </div>
+    </div>
+    <div class="book-col">
+      <div class="bwrap">
+        <div style="position:relative;width:200px;height:290px;perspective:900px;">
+          <div style="width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(-25deg) rotateX(4deg);transition:transform 0.5s;position:relative;"
+               onmouseover="this.style.transform='rotateY(-10deg) rotateX(2deg)'"
+               onmouseout="this.style.transform='rotateY(-25deg) rotateX(4deg)'">
+            <div style="position:absolute;left:-18px;top:0;bottom:0;width:18px;background:linear-gradient(to right,#6b93b8,#a8c8e0);border-radius:4px 0 0 4px;box-shadow:-5px 0 12px rgba(0,0,0,0.25);"></div>
+            <div style="position:absolute;inset:0;background:linear-gradient(160deg,#daeaf8 0%,#c2d8ee 40%,#e8f2fb 100%);border-radius:4px 12px 12px 4px;box-shadow:-10px 16px 50px rgba(100,150,200,0.45),2px 2px 10px rgba(0,0,0,0.12);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:24px 20px 20px;overflow:hidden;">
+              <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.55) 0%,transparent 55%);pointer-events:none;"></div>
+              <div style="font-size:9px;font-weight:600;color:#3a6186;letter-spacing:0.1em;text-transform:uppercase;font-family:Poppins,sans-serif;position:relative;z-index:1;align-self:flex-start;">JAMES CLEAR</div>
+              <div style="text-align:center;position:relative;z-index:1;">
+                <svg width="76" height="54" viewBox="0 0 76 54" style="display:block;margin:0 auto 14px;">
+                  <circle cx="38" cy="8" r="3.5" fill="#2563eb" opacity="0.5"/>
+                  <circle cx="24" cy="20" r="2.8" fill="#2563eb" opacity="0.35"/>
+                  <circle cx="52" cy="20" r="2.8" fill="#2563eb" opacity="0.35"/>
+                  <circle cx="13" cy="34" r="2" fill="#2563eb" opacity="0.25"/>
+                  <circle cx="38" cy="32" r="4" fill="#2563eb" opacity="0.45"/>
+                  <circle cx="63" cy="34" r="2" fill="#2563eb" opacity="0.25"/>
+                  <circle cx="5" cy="46" r="1.5" fill="#2563eb" opacity="0.15"/>
+                  <circle cx="25" cy="46" r="2" fill="#2563eb" opacity="0.2"/>
+                  <circle cx="51" cy="46" r="2" fill="#2563eb" opacity="0.2"/>
+                  <circle cx="71" cy="46" r="1.5" fill="#2563eb" opacity="0.15"/>
+                </svg>
+                <div style="font-size:23px;font-weight:900;color:#1a3a5c;line-height:1.15;letter-spacing:-0.03em;font-family:Poppins,sans-serif;">Hábitos<br>atómicos</div>
+              </div>
+              <div style="text-align:center;position:relative;z-index:1;">
+                <div style="font-size:8px;color:#4a7a9b;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;font-family:Poppins,sans-serif;margin-bottom:5px;">CAMBIOS PEQUEÑOS<br>RESULTADOS EXTRAORDINARIOS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="bbadge b1"><span class="bbicon">📈</span><div><span class="bbnum">1% mejor</span><span class="bblabel">cada día</span></div></div>
+        <div class="bbadge b2"><span class="bbicon">🔁</span><div><span class="bbnum">4 leyes</span><span class="bblabel">del cambio</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS BAR -->
+  <div class="prog">
+    <div class="progin">
+      <span class="proglabel">Progreso</span>
+      <div class="progbg"><div class="progfill" id="pf"></div></div>
+      <span class="progpct" id="pp">0%</span>
+    </div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="tocin">
+      <div class="slabel reveal">Contenido</div>
+      <h2 class="stitle reveal">Todo lo que vas a <span>aprender</span></h2>
+      <div class="tocgrid">
+        <a href="#c1" class="toccard reveal"><span class="tnum">Cap. 1</span><h4>El poder del 1%</h4><p>Pequeños cambios y resultados extraordinarios. La meseta del potencial latente.</p><span class="tarr">Leer →</span></a>
+        <a href="#c2" class="toccard reveal"><span class="tnum">Cap. 2</span><h4>Identidad y hábitos</h4><p>Por qué el cambio desde adentro es el único que dura. Las 3 capas del cambio.</p><span class="tarr">Leer →</span></a>
+        <a href="#c3" class="toccard reveal"><span class="tnum">Cap. 3</span><h4>El ciclo del hábito</h4><p>Señal, anhelo, respuesta y recompensa. Las 4 leyes del cambio de conducta.</p><span class="tarr">Leer →</span></a>
+        <a href="#c4" class="toccard reveal"><span class="tnum">Cap. 4-5</span><h4>1ª Ley: Hacerlo obvio</h4><p>Registro de hábitos, intención de implementación y acumulación de hábitos.</p><span class="tarr">Leer →</span></a>
+        <a href="#c5" class="toccard reveal"><span class="tnum">Cap. 6</span><h4>El ambiente importa más</h4><p>Diseño del entorno, señales visuales y el secreto del autocontrol real.</p><span class="tarr">Leer →</span></a>
+        <a href="#c6" class="toccard reveal"><span class="tnum">Cap. 7-8</span><h4>2ª Ley: Hacerlo atractivo</h4><p>Dopamina, estímulos supernormales, acumulación de tentaciones y entorno social.</p><span class="tarr">Leer →</span></a>
+        <a href="#c7" class="toccard reveal"><span class="tnum">Cap. 9-10</span><h4>Causas profundas</h4><p>Motivos humanos profundos, reprogramá tu cerebro y rituales de motivación.</p><span class="tarr">Leer →</span></a>
+        <a href="#c8" class="toccard reveal"><span class="tnum">Cap. 11-12</span><h4>3ª Ley: Hacerlo fácil</h4><p>Ley del menor esfuerzo, regla de los 2 minutos y mecanismos de compromiso.</p><span class="tarr">Leer →</span></a>
+        <a href="#c9" class="toccard reveal"><span class="tnum">Cap. 13-14</span><h4>4ª Ley: Hacerlo satisfactorio</h4><p>Regla cardinal, recompensas inmediatas, historial de hábitos y "nunca falles dos veces".</p><span class="tarr">Leer →</span></a>
+        <a href="#c10" class="toccard reveal"><span class="tnum">Cap. 15-16</span><h4>Responsabilidad y talento</h4><p>Socios corresponsables, contrato de hábitos, genética y elegir el juego correcto.</p><span class="tarr">Leer →</span></a>
+        <a href="#c11" class="toccard reveal"><span class="tnum">Cap. 17-18</span><h4>Motivación y maestría</h4><p>Regla de Ricitos de Oro, el estado de Flow, enamorarse del aburrimiento.</p><span class="tarr">Leer →</span></a>
+        <a href="#c12" class="toccard reveal"><span class="tnum">Cap. 19 + Conclusión</span><h4>El problema oculto</h4><p>El lado oscuro de los hábitos, práctica deliberada, revisión anual e identidad flexible.</p><span class="tarr">Leer →</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="cwrap">
+
+    <!-- CAP 1 -->
+    <div class="chapter" id="c1">
+      <div class="chhead reveal"><span class="chicon">📈</span><div><div class="chnum">Capítulo 1 — Los fundamentos</div><h2 class="chtitle">El sorprendente poder de los hábitos atómicos</h2></div></div>
+      <p class="intro reveal">Piensa en un átomo: es pequeñísimo, pero todo el universo está hecho de ellos. Los hábitos funcionan igual. Un hábito pequeño parece insignificante, pero muchos hábitos pequeños acumulados crean resultados enormes. <strong>Un hábito es como un ladrillo</strong> — uno solo no es gran cosa, pero miles construyen un edificio.</p>
+      <div class="subsec reveal"><h3><span class="sicon">📈</span> La regla del 1% mejor cada día</h3></div>
+      <p class="reveal">Si mejorás solo 1% cada día durante un año, terminás siendo <strong>37 veces mejor</strong>. Los hábitos funcionan como el interés compuesto: pequeños incrementos repetidos muchas veces generan un crecimiento enorme.</p>
+      <div class="ins reveal"><span class="insicon">💡</span><p class="instext"><strong>La estrategia de las ganancias marginales:</strong> Dividí lo que querés mejorar en partes pequeñas y mejorá un poquito cada parte. Ejemplo gym: dormir un poco mejor + entrenar un poco mejor + comer un poco mejor + mejorar la técnica. Cada cosa mejora 1% → cuando todo se suma = gran mejora.</p></div>
+      <div class="subsec reveal"><h3><span class="sicon">😞</span> El abismo de desilusión</h3></div>
+      <p class="reveal">Al principio: hacés esfuerzo, cambiás hábitos, pero no ves resultados. Esto crea <strong>el abismo de desilusión</strong>: "Esto no está funcionando". Entonces la gente abandona. Pero el problema no es el hábito — los resultados están acumulándose en silencio.</p>
+      <div class="ins reveal"><span class="insicon">🧊</span><p class="instext"><strong>La meseta del potencial latente:</strong> Imaginá calentar hielo. A 5°C, 4°C, 3°C, 2°C, 1°C… nada cambia. Parece que no pasa nada. Pero cuando llega a 0°C → el hielo se derrite. Todo cambia de golpe. Los hábitos funcionan igual: mucho tiempo sin resultados visibles, hasta que aparece un gran cambio.</p></div>
+      <div class="subsec reveal"><h3><span class="sicon">🔄</span> Los hábitos se acumulan (para bien o para mal)</h3></div>
+      <div class="g2 reveal">
+        <div class="card"><div class="chead"><span class="cicon">✅</span><span class="ctitle">A tu favor</span></div><p>Leer 10 páginas/día · Entrenar 3 veces/semana · Ahorrar un poco · Dormir mejor → Años después = gran ventaja</p></div>
+        <div class="card"><div class="chead"><span class="cicon">❌</span><span class="ctitle">En tu contra</span></div><p>Comida basura diaria · Dormir poco · No estudiar · Sedentarismo → Pequeños errores repetidos = grandes problemas</p></div>
+      </div>
+      <div class="subsec reveal"><h3><span class="sicon">🎯</span> El gran error: obsesionarse con las metas</h3></div>
+      <div class="g2 reveal">
+        <div class="card"><div class="chead"><span class="cicon">🎯</span><span class="ctitle">Las metas</span></div><p>Lo que querés lograr. Pero ganadores y perdedores tienen <strong>las mismas metas</strong>. Las metas producen cambios temporales. Retrasan la felicidad ("seré feliz cuando logre X").</p></div>
+        <div class="card"><div class="chead"><span class="cicon">⚙️</span><span class="ctitle">Los sistemas</span></div><p>Lo que hacés todos los días. Si el sistema es bueno, el resultado llega solo. Si el sistema es malo, aunque logres la meta, volvés al punto de partida.</p></div>
+      </div>
+      <div class="quote reveal"><p>"No te elevás al nivel de tus metas. Descendés al nivel de tus sistemas."</p><cite>— James Clear</cite></div>
+      <div class="formula reveal"><p>Pequeños hábitos + repetición diaria + paciencia = <span>resultados extraordinarios</span></p></div>
+      <div class="ins reveal"><span class="insicon">🧠</span><p class="instext"><strong>Idea central:</strong> Los hábitos son el interés compuesto del desarrollo personal. El secreto no es motivación, fuerza de voluntad ni metas grandes. El secreto es crear sistemas de hábitos pequeños que se repitan cada día.</p></div>
+    </div>
+
+    <!-- CAP 2 -->
+    <div class="chapter" id="c2">
+      <div class="chhead reveal"><span class="chicon">🧠</span><div><div class="chnum">Capítulo 2</div><h2 class="chtitle">Cómo tus hábitos moldean tu identidad (y viceversa)</h2></div></div>
+      <p class="intro reveal">Tus hábitos no solo cambian lo que hacés. <strong>Cambian quién sos.</strong> Cada acción que repetís le envía un mensaje a tu cerebro sobre qué tipo de persona sos.</p>
+      <div class="subsec reveal"><h3><span class="sicon">🧅</span> Las 3 capas del cambio</h3></div>
+      <div class="steps reveal">
+        <div class="step"><div class="stepn">1</div><div class="stepc"><strong>Cambiar resultados (nivel superficial)</strong><p>Bajar de peso, ganar dinero, publicar un libro. Son objetivos finales. La mayoría empieza acá.</p></div></div>
+        <div class="step"><div class="stepn">2</div><div class="stepc"><strong>Cambiar procesos</strong><p>Entrenar cada día, estudiar 1 hora diaria, meditar. Son las acciones repetidas.</p></div></div>
+        <div class="step"><div class="stepn">3</div><div class="stepc"><strong>Cambiar identidad (el nivel más profundo)</strong><p>"Soy una persona disciplinada" · "Soy un lector" · "Soy un atleta". Acá no cambiás lo que hacés — cambiás quién creés que sos.</p></div></div>
+      </div>
+      <div class="cmp2 reveal">
+        <div class="cmpbox bad"><span class="cmplabel">❌ El error de la mayoría</span><ul><li>Quiero bajar de peso → hacen dieta y ejercicio</li><li>Pero siguen pensando: "soy alguien que odia el ejercicio"</li><li>Su identidad vieja sabotea el cambio</li></ul></div>
+        <div class="cmpbox good"><span class="cmplabel">✅ El cambio poderoso</span><ul><li>En vez de: "quiero correr una maratón"</li><li>Pensás: "soy un corredor"</li><li>Entonces correr se vuelve natural y automático</li></ul></div>
+      </div>
+      <div class="subsec reveal"><h3><span class="sicon">🗳️</span> Cada hábito es un voto por tu identidad</h3></div>
+      <p class="reveal">Imaginá que tu identidad es una elección democrática. Cada acción es un voto. No necesitás ser perfecto — solo necesitás ganar la mayoría de votos.</p>
+      <div class="g3 reveal">
+        <div class="card"><p>📚 Leer hoy → voto para ser lector</p></div>
+        <div class="card"><p>🏋 Entrenar hoy → voto para ser atleta</p></div>
+        <div class="card"><p>📖 Estudiar hoy → voto para ser disciplinado</p></div>
+      </div>
+      <div class="ins reveal"><span class="insicon">🔄</span><p class="instext"><strong>El proceso para cambiar tu identidad — 2 pasos:</strong><br>1. Decidí quién querés ser: ¿Qué tipo de persona quiero ser?<br>2. Demostrátelo con pequeñas acciones: escribís una página → sos escritor. Entrenás hoy → sos atleta.</p></div>
+      <div class="formula reveal"><p>Identidad → Hábitos → <span>Resultados</span></p></div>
+      <div class="quote reveal"><p>"Los hábitos no sirven para obtener resultados. Sirven para convertirte en una persona diferente."</p><cite>— James Clear</cite></div>
+    </div>
+
+    <!-- CAP 3 -->
+    <div class="chapter" id="c3">
+      <div class="chhead reveal"><span class="chicon">🔁</span><div><div class="chnum">Capítulo 3</div><h2 class="chtitle">Cómo construir mejores hábitos en 4 pasos</h2></div></div>
+      <p class="intro reveal">Los hábitos existen porque tu cerebro quiere ahorrar energía. Pensar constantemente consume mucho. Entonces el cerebro crea automatizaciones — eso son los hábitos.</p>
+      <div class="ins reveal"><span class="insicon">🗝️</span><p class="instext"><strong>Los hábitos te dan libertad:</strong> Buenos hábitos financieros → menos estrés. Buenos hábitos de estudio → mejor aprendizaje. Buenos hábitos de salud → más energía. Cuando las cosas importantes son automáticas, tu vida se vuelve más fácil.</p></div>
+      <div class="subsec reveal"><h3><span class="sicon">🔁</span> El ciclo de los 4 pasos</h3></div>
+      <div class="g2 reveal">
+        <div class="card"><div class="chead"><span class="cicon">👀</span><span class="ctitle">1. Señal (Cue)</span></div><p>El disparador. Le dice al cerebro: "Es momento de hacer esto".</p></div>
+        <div class="card"><div class="chead"><span class="cicon">🔥</span><span class="ctitle">2. Anhelo (Craving)</span></div><p>No deseás el hábito — deseás <strong>cómo te hará sentir</strong>. No deseás el café → deseás sentirte despierto.</p></div>
+        <div class="card"><div class="chead"><span class="cicon">⚡</span><span class="ctitle">3. Respuesta (Response)</span></div><p>La acción en sí. Si el hábito es muy difícil, no lo harás. La fricción determina si ocurre o no.</p></div>
+        <div class="card"><div class="chead"><span class="cicon">🎉</span><span class="ctitle">4. Recompensa (Reward)</span></div><p>Tiene dos funciones: satisfacer el deseo Y enseñar al cerebro: "Esto funcionó. Hagámoslo otra vez."</p></div>
+      </div>
+      <div class="subsec reveal"><h3><span class="sicon">📏</span> Las 4 leyes para cambiar hábitos</h3></div>
+      <div class="laws reveal">
+        <div class="law l1"><span class="lnum">1ª Ley — Para crear</span><span class="licon">👀</span><h4>Hacerlo obvio</h4><p>El disparador debe ser visible e imposible de ignorar.</p><span class="lex">→ Dejar el libro en la mesa, ropa de gym preparada</span><span class="lbad">Para eliminar:</span><span class="lbad-ex">→ Hacerlo invisible (quitar apps, guardar snacks)</span></div>
+        <div class="law l2"><span class="lnum">2ª Ley — Para crear</span><span class="licon">🔥</span><h4>Hacerlo atractivo</h4><p>El hábito debe parecer deseable antes de hacerlo.</p><span class="lex">→ Escuchar música solo mientras entrenás</span><span class="lbad">Para eliminar:</span><span class="lbad-ex">→ Hacerlo poco atractivo (recordar consecuencias negativas)</span></div>
+        <div class="law l3"><span class="lnum">3ª Ley — Para crear</span><span class="licon">🪶</span><h4>Hacerlo fácil</h4><p>Si algo es complicado, tu cerebro lo evita. Reducí la fricción al mínimo.</p><span class="lex">→ Empezar con 5 min de estudio, hacer 10 flexiones</span><span class="lbad">Para eliminar:</span><span class="lbad-ex">→ Hacerlo difícil (cerrar sesión en apps, más pasos)</span></div>
+        <div class="law l4"><span class="lnum">4ª Ley — Para crear</span><span class="licon">🎉</span><h4>Hacerlo satisfactorio</h4><p>Tu cerebro necesita sentir recompensa inmediata para repetir.</p><span class="lex">→ Marcar hábitos completados, celebrar pequeños logros</span><span class="lbad">Para eliminar:</span><span class="lbad-ex">→ Hacerlo insatisfactorio (crear consecuencias si fallás)</span></div>
+      </div>
+      <div class="formula reveal"><p>Buen hábito = <span>obvio + atractivo + fácil + satisfactorio</span></p></div>
+    </div>
+
+    <!-- CAP 4-5 -->
+    <div class="chapter" id="c4">
+      <div class="chhead reveal"><span class="chicon">👀</span><div><div class="chnum">Capítulos 4 y 5 — Primera Ley</div><h2 class="chtitle">Hacerlo obvio: registro, intención e implementación</h2></div></div>
+      <p class="intro reveal">Tu cerebro es una máquina de predicciones. Detecta señales y activa hábitos automáticamente. El primer paso para cambiar un hábito es volver consciente lo inconsciente.</p>
+      <div class="subsec reveal"><h3><span class="sicon">📋</span> Herramienta 1: El registro de hábitos</h3></div>
+      <div class="g3 reveal">
+        <div class="card"><p>➕ Buen hábito<br><em style="color:var(--gm)">Cepillarse dientes, preparar té</em></p></div>
+        <div class="card"><p>➖ Mal hábito<br><em style="color:#e11d48">Revisar celular al despertar</em></p></div>
+        <div class="card"><p>= Hábito neutro<br><em style="color:var(--mid)">Apagar alarma, ir al baño</em></p></div>
+      </div>
+      <div class="quote reveal"><p>"Hasta que lo inconsciente se vuelva consciente, dirigirá tu vida y lo llamarás destino."</p><cite>— Carl Jung (citado por James Clear)</cite></div>
+      <div class="subsec reveal"><h3><span class="sicon">📌</span> Herramienta 2: Intención de implementación</h3></div>
+      <div class="formula reveal"><p>Yo haré [HÁBITO] a las [HORA] en [LUGAR]</p></div>
+      <div class="g3 reveal">
+        <div class="card"><div class="chead"><span class="cicon">🧘</span><span class="ctitle">Meditación</span></div><p>"Meditaré 1 minuto a las 7:00 am en la cocina"</p></div>
+        <div class="card"><div class="chead"><span class="cicon">📚</span><span class="ctitle">Estudio</span></div><p>"Estudiaré inglés 20 min a las 6 pm en mi habitación"</p></div>
+        <div class="card"><div class="chead"><span class="cicon">🏃</span><span class="ctitle">Ejercicio</span></div><p>"Entrenaré a las 5 pm en el gimnasio"</p></div>
+      </div>
+      <div class="subsec reveal"><h3><span class="sicon">🔗</span> Herramienta 3: Acumulación de hábitos</h3></div>
+      <div class="formula reveal"><p>Después de [HÁBITO ACTUAL] → haré <span>[NUEVO HÁBITO]</span></p></div>
+      <div class="g2 reveal">
+        <div class="card"><div class="chead"><span class="cicon">🧘</span><span class="ctitle">Ejemplos simples</span></div><p>Después de servirme café → meditaré 1 minuto<br>Después de llegar del trabajo → me pondré ropa de entrenamiento</p></div>
+        <div class="card"><div class="chead"><span class="cicon">🔁</span><span class="ctitle">Cadena de hábitos</span></div><p>Después de tomar café → meditaré 1 min<br>Después de meditar → prepararé mi agenda<br>Después de la agenda → empezaré la primera tarea</p></div>
+      </div>
+      <div class="ins reveal"><span class="insicon">💡</span><p class="instext"><strong>Regla de especificidad:</strong> ❌ "Quiero leer más" vs ✅ "Leeré 10 páginas a las 9 pm en mi cama". La segunda versión tiene señal clara → es 3x más probable que ocurra.</p></div>
+    </div>
+
+    <!-- CAP 6 -->
+    <div class="chapter" id="c5">
+      <div class="chhead reveal"><span class="chicon">🏗️</span><div><div class="chnum">Capítulo 6 — Primera Ley (continuación)</div><h2 class="chtitle">La motivación está sobrevalorada: el ambiente importa más</h2></div></div>
+      <p class="intro reveal">La mayoría cree que los hábitos dependen de motivación y fuerza de voluntad. En realidad dependen mucho más del ambiente. <strong>Conducta = función(persona + ambiente)</strong>.</p>
+      <div class="ins reveal"><span class="insicon">🍪</span><p class="instext"><strong>El ejemplo de las galletas:</strong> Entrás a la cocina y ves galletas sobre la mesa. Aunque no tengas hambre, no pensabas comer y estabas a dieta → probablemente vas a comer algunas. Las señales visuales son el mayor detonador de hábitos.</p></div>
+      <div class="subsec reveal"><h3><span class="sicon">🏛️</span> Sé el arquitecto de tu ambiente</h3></div>
+      <table class="tbl reveal">
+        <tr><th>Hábito deseado</th><th>Diseño de ambiente correcto</th></tr>
+        <tr><td>💊 Tomar medicina</td><td>Pon las pastillas junto al lavabo</td></tr>
+        <tr><td>🎸 Practicar guitarra</td><td>Deja la guitarra en medio de la sala</td></tr>
+        <tr><td>💧 Beber más agua</td><td>Deja botellas visibles en la casa</td></tr>
+        <tr><td>📚 Leer más</td><td>Libro sobre la almohada, celular lejos</td></tr>
+      </table>
+      <div class="subsec reveal"><h3><span class="sicon">🔒</span> El secreto del autocontrol</h3></div>
+      <div class="cmp2 reveal">
+        <div class="cmpbox bad"><span class="cmplabel">❌ Resistir tentaciones</span><ul><li>Intentar decir "no lo haré"</li><li>Funciona 1-2 veces pero falla a largo plazo</li></ul></div>
+        <div class="cmpbox good"><span class="cmplabel">✅ Eliminar la señal</span><ul><li>Celular → dejarlo en otra habitación</li><li>TV → sacarla del dormitorio</li><li>Redes → dejar de seguir cuentas negativas</li></ul></div>
+      </div>
+      <div class="quote reveal"><p>"Es más fácil evitar la tentación que resistirla."</p><cite>— James Clear</cite></div>
+    </div>
+
+    <!-- CAP 7-8 -->
+    <div class="chapter" id="c6">
+      <div class="chhead reveal"><span class="chicon">🔥</span><div><div class="chnum">Capítulos 7 y 8 — Segunda Ley</div><h2 class="chtitle">Hacerlo atractivo: dopamina, tentaciones y entorno social</h2></div></div>
+      <p class="intro reveal">Cuanto más atractivo es algo, más probable es que se convierta en hábito. Los <strong>estímulos supernormales</strong> (comida ultra procesada, redes sociales, videojuegos) son versiones exageradas de recompensas naturales. Tu cerebro no estaba diseñado para resistirlos.</p>
+      <div class="g2 reveal">
+        <div class="card"><div class="chead"><span class="cicon">🧬</span><span class="ctitle">El rol de la dopamina</span></div><p>La dopamina aparece <strong>antes</strong> de la recompensa, no durante. Es la anticipación lo que genera motivación para actuar.</p></div>
+        <div class="card"><div class="chead"><span class="cicon">🔗</span><span class="ctitle">Acumulación de tentaciones</span></div><p>Después de [HÁBITO QUE NECESITO] → haré [HÁBITO QUE QUIERO]. Solo ver tu serie favorita en el gym, por ejemplo.</p></div>
+      </div>
+      <div class="subsec reveal"><h3><span class="sicon">👥</span> Los 3 grupos que imitamos</h3></div>
+      <div class="g3 reveal">
+        <div class="card"><div class="chead"><span class="cicon">👨‍👩‍👧</span><span class="ctitle">Personas cercanas</span></div><p>Familia, amigos, compañeros. Si todos tus amigos van al gym, vas a ir.</p></div>
+        <div class="card"><div class="chead"><span class="cicon">👥</span><span class="ctitle">La mayoría</span></div><p>Cuando no sabemos cómo actuar, miramos qué hace todo el mundo.</p></div>
+        <div class="card"><div class="chead"><span class="cicon">👑</span><span class="ctitle">Personas poderosas</span></div><p>Imitamos a personas con prestigio y éxito.</p></div>
+      </div>
+      <div class="quote reveal"><p>"Nos volvemos similares a las personas que nos rodean."</p><cite>— James Clear</cite></div>
+    </div>
+
+    <!-- CAP 9-10 -->
+    <div class="chapter" id="c7">
+      <div class="chhead reveal"><span class="chicon">🔄</span><div><div class="chnum">Capítulos 9 y 10</div><h2 class="chtitle">Causas profundas y cómo reprogramar tu cerebro</h2></div></div>
+      <p class="intro reveal">Cada hábito tiene dos niveles: el deseo superficial y el motivo profundo. Los hábitos no crean motivaciones nuevas — solo aprovechan motivaciones humanas que ya existen.</p>
+      <table class="tbl reveal">
+        <tr><th>Motivo humano profundo</th><th>Hábito moderno</th></tr>
+        <tr><td>⚡ Conservar energía</td><td>Atajos, automatizaciones</td></tr>
+        <tr><td>🤝 Conectarse con otros</td><td>Redes sociales, WhatsApp</td></tr>
+        <tr><td>🏆 Ganar aceptación social</td><td>Likes, seguidores, validación</td></tr>
+        <tr><td>❓ Reducir la incertidumbre</td><td>Google, buscar información</td></tr>
+      </table>
+      <div class="subsec reveal"><h3><span class="sicon">🔄</span> Cómo reprogramar tu cerebro: cambiá el lenguaje</h3></div>
+      <div class="g2 reveal">
+        <div class="cmpbox bad"><span class="cmplabel">❌ Lenguaje de obligación</span><ul><li>Tengo que entrenar</li><li>Tengo que trabajar</li><li>Tengo que estudiar</li></ul></div>
+        <div class="cmpbox good"><span class="cmplabel">✅ Lenguaje de oportunidad</span><ul><li>Tengo la oportunidad de entrenar</li><li>Tengo la oportunidad de construir mi futuro</li><li>Tengo la oportunidad de crecer</li></ul></div>
+      </div>
+    </div>
+
+    <!-- CAP 11-12 -->
+    <div class="chapter" id="c8">
+      <div class="chhead reveal"><span class="chicon">🪶</span><div><div class="chnum">Capítulos 11 y 12 — Tercera Ley</div><h2 class="chtitle">Hacerlo fácil: menos fricción, 2 minutos y compromiso</h2></div></div>
+      <p class="intro reveal">Los humanos elegimos lo que requiere menos esfuerzo. Si tenés dos opciones: 🍎 fruta (lavar, cortar, preparar) vs 🍪 galleta abierta → casi siempre elegís la galleta.</p>
+      <div class="ins reveal"><span class="insicon">🚰</span><p class="instext"><strong>El ejemplo de la manguera:</strong> Podés forzar el agua (motivación) o enderezar la manguera (simplificar el entorno). Forzar motivación = empujar el agua. Simplificar el entorno = enderezar la manguera. El agua fluye sola.</p></div>
+      <div class="subsec reveal"><h3><span class="sicon">⏱️</span> La Regla de los 2 Minutos</h3></div>
+      <div class="g2 reveal">
+        <div class="cmpbox bad"><span class="cmplabel">❌ Meta abrumadora</span><ul><li>Leer 30 páginas</li><li>Entrenar 1 hora</li><li>Estudiar programación 3 horas</li></ul></div>
+        <div class="cmpbox good"><span class="cmplabel">✅ Versión de 2 minutos</span><ul><li>Leer 1 página</li><li>Hacer 2 flexiones</li><li>Abrir el editor de código</li></ul></div>
+      </div>
+      <div class="ins reveal"><span class="insicon">⚙️</span><p class="instext"><strong>Primero consistencia. Luego rendimiento.</strong> No podés optimizar algo que no hacés. Primero: leer 1 página al día, todos los días. Luego aumentar.</p></div>
+      <div class="subsec reveal"><h3><span class="sicon">🔒</span> Mecanismo de compromiso</h3></div>
+      <div class="pills reveal">
+        <span class="pill">💰 Programar ahorro automático</span>
+        <span class="pill">📱 Bloquear apps que distraen</span>
+        <span class="pill">🍔 No comprar comida chatarra</span>
+        <span class="pill">🏋 Pagar membresía anual</span>
+        <span class="pill">👤 Entrenar con un amigo</span>
+      </div>
+    </div>
+
+    <!-- CAP 13-14 -->
+    <div class="chapter" id="c9">
+      <div class="chhead reveal"><span class="chicon">🎉</span><div><div class="chnum">Capítulos 13 y 14 — Cuarta Ley</div><h2 class="chtitle">Hacerlo satisfactorio: recompensas, registros y "nunca falles dos veces"</h2></div></div>
+      <p class="intro reveal">La Regla Cardinal del Cambio de Conducta: <strong>Lo que se recompensa, se repite. Lo que se castiga, se evita.</strong></p>
+      <table class="tbl reveal">
+        <tr><th>Hábito</th><th>Consecuencia inmediata</th><th>Consecuencia futura</th></tr>
+        <tr><td>🍩 Comer en exceso</td><td>Placer ahora</td><td>Mala salud</td></tr>
+        <tr><td>🏋 Ejercicio</td><td>Cansancio ahora</td><td>Salud y energía</td></tr>
+        <tr><td>📚 Estudiar</td><td>Esfuerzo ahora</td><td>Conocimiento y carrera</td></tr>
+        <tr><td>💰 Ahorrar</td><td>Menos dinero hoy</td><td>Riqueza futura</td></tr>
+      </table>
+      <div class="subsec reveal"><h3><span class="sicon">📅</span> Nunca rompas la cadena</h3></div>
+      <div class="ins reveal"><span class="insicon">🔑</span><p class="instext"><strong>Regla de oro: Nunca falles dos veces seguidas.</strong> Faltaste al gym un día → volvés al día siguiente. Un error es solo un accidente. Dos errores seguidos pueden convertirse en un nuevo hábito negativo.</p></div>
+    </div>
+
+    <!-- CAP 15-16 -->
+    <div class="chapter" id="c10">
+      <div class="chhead reveal"><span class="chicon">👥</span><div><div class="chnum">Capítulos 15 y 16</div><h2 class="chtitle">Responsabilidad social, talento y elegir el juego correcto</h2></div></div>
+      <p class="intro reveal">El dolor inmediato cambia la conducta mucho más rápido que el dolor futuro. Podemos usar esto estratégicamente para crear buenos hábitos.</p>
+      <div class="ins reveal"><span class="insicon">💸</span><p class="instext"><strong>Contrato de hábitos:</strong> "Voy a entrenar 4 días por semana. Si no cumplo → pago $50 a mi amigo." El costo inmediato cambia el comportamiento.</p></div>
+      <div class="subsec reveal"><h3><span class="sicon">🎲</span> Cómo encontrar el juego correcto</h3></div>
+      <div class="g2 reveal">
+        <div class="card"><div class="chead"><span class="cicon">🔎</span><span class="ctitle">Fase 1: Exploración</span></div><p>Probá muchas cosas: diferentes habilidades, áreas, proyectos.</p></div>
+        <div class="card"><div class="chead"><span class="cicon">🚀</span><span class="ctitle">Fase 2: Explotación</span></div><p>Cuando encontrás algo que funciona bien → enfocás toda tu energía ahí.</p></div>
+      </div>
+      <div class="pills reveal">
+        <span class="pill">¿Qué te parece divertido pero difícil para otros?</span>
+        <span class="pill">¿Cuándo perdés la noción del tiempo?</span>
+        <span class="pill">¿Dónde progresás más rápido que los demás?</span>
+      </div>
+    </div>
+
+    <!-- CAP 17-18 -->
+    <div class="chapter" id="c11">
+      <div class="chhead reveal"><span class="chicon">🥣</span><div><div class="chnum">Capítulos 17 y 18</div><h2 class="chtitle">La Regla de Ricitos de Oro y enamorarse del aburrimiento</h2></div></div>
+      <p class="intro reveal">Las personas estamos más motivadas cuando la tarea está justo en el límite de nuestras habilidades — ni muy fácil ni muy difícil.</p>
+      <div class="g3 reveal">
+        <div class="card"><div class="chead"><span class="cicon">😴</span><span class="ctitle">Muy fácil</span></div><p>Genera aburrimiento. No hay desafío, perdés interés.</p></div>
+        <div class="card"><div class="chead"><span class="cicon">✨</span><span class="ctitle">Punto ideal (4% más difícil)</span></div><p>Motivación máxima. Sentís que podés ganar si te esforzás.</p></div>
+        <div class="card"><div class="chead"><span class="cicon">😩</span><span class="ctitle">Muy difícil</span></div><p>Genera frustración y es desmoralizante.</p></div>
+      </div>
+      <div class="g2 reveal">
+        <div class="cmpbox bad"><span class="cmplabel">Los amateurs</span><ul><li>Trabajan cuando están motivados</li><li>Esperan inspiración para actuar</li></ul></div>
+        <div class="cmpbox good"><span class="cmplabel">Los profesionales</span><ul><li>Trabajan aunque no tengan ganas</li><li>Siguen un horario independientemente</li></ul></div>
+      </div>
+      <div class="quote reveal"><p>"Los profesionales siguen un horario. Los aficionados trabajan cuando se sienten inspirados."</p><cite>— James Clear</cite></div>
+    </div>
+
+    <!-- CAP 19 + CONCLUSIÓN -->
+    <div class="chapter" id="c12">
+      <div class="chhead reveal"><span class="chicon">⚠️</span><div><div class="chnum">Capítulo 19 y Conclusión</div><h2 class="chtitle">El problema oculto, práctica deliberada e identidad flexible</h2></div></div>
+      <p class="intro reveal">Los hábitos son poderosos porque hacen que algo se vuelva automático. Pero aquí aparece un problema oculto: cuando algo se vuelve automático, dejás de prestar atención a los errores. Tu rendimiento deja de mejorar.</p>
+      <div class="g2 reveal">
+        <div class="cmpbox bad"><span class="cmplabel">Solo hábito (no es suficiente)</span><ul><li>Repetir algo automáticamente</li><li>Escribir código sin analizar errores</li><li>Resultado: estancamiento</li></ul></div>
+        <div class="cmpbox good"><span class="cmplabel">Hábito + Práctica deliberada (maestría)</span><ul><li>Practicar con intención de mejorar</li><li>Analizar errores y recibir feedback</li><li>Resultado: mejora continua</li></ul></div>
+      </div>
+      <div class="formula reveal"><p>Hábitos + Práctica deliberada = <span>Maestría</span></p></div>
+      <div class="g2 reveal">
+        <div class="cmpbox bad"><span class="cmplabel">❌ Identidad rígida (frágil)</span><ul><li>"Soy un atleta"</li><li>"Soy un CEO"</li><li>"Soy el capitán del equipo"</li></ul></div>
+        <div class="cmpbox good"><span class="cmplabel">✅ Identidad flexible (resiliente)</span><ul><li>"Soy una persona que ama los desafíos físicos"</li><li>"Soy alguien que crea y construye cosas"</li><li>"Soy alguien que lidera y sirve a otros"</li></ul></div>
+      </div>
+      <div class="formula reveal"><p>pequeños hábitos × tiempo × paciencia = <span>resultados que parecen imposibles</span></p></div>
+      <div class="quote reveal"><p>"El problema no sos vos. El problema es tu sistema. Si tu sistema es malo, los hábitos fallarán."</p><cite>— James Clear</cite></div>
+    </div>
+
+  </div><!-- end cwrap -->
+
+  <!-- TAKEAWAYS -->
+  <div class="tk">
+    <div class="tkin">
+      <div class="slabel reveal">Las ideas que no podés olvidar</div>
+      <h2 class="stitle reveal">12 lecciones que <span>lo cambian todo</span></h2>
+      <div class="tkgrid">
+        <div class="tkcard reveal"><span class="tkicon">⚛️</span><h4>1% mejor cada día = 37x al año</h4><p>Los hábitos son el interés compuesto del desarrollo personal. No subestimés los cambios pequeños.</p></div>
+        <div class="tkcard reveal"><span class="tkicon">🧅</span><h4>Cambiá la identidad, no el resultado</h4><p>No preguntés "¿Qué quiero lograr?" — preguntate "¿Qué tipo de persona quiero ser?"</p></div>
+        <div class="tkcard reveal"><span class="tkicon">🗳️</span><h4>Cada hábito es un voto</h4><p>No necesitás ser perfecto. Solo ganar la mayoría de votos por tu nueva identidad.</p></div>
+        <div class="tkcard reveal"><span class="tkicon">🔁</span><h4>Señal → Anhelo → Respuesta → Recompensa</h4><p>Todos los hábitos siguen este ciclo. Controlalo para crear o romper cualquier hábito.</p></div>
+        <div class="tkcard reveal"><span class="tkicon">🏗️</span><h4>Diseñá tu ambiente</h4><p>No dependas de la motivación. Hacé que los buenos hábitos sean obvios, atractivos, fáciles y satisfactorios.</p></div>
+        <div class="tkcard reveal"><span class="tkicon">📌</span><h4>Intención de implementación</h4><p>"Yo haré [HÁBITO] a las [HORA] en [LUGAR]" — elimina la indecisión antes de que aparezca.</p></div>
+        <div class="tkcard reveal"><span class="tkicon">⏱️</span><h4>Regla de los 2 minutos</h4><p>Primero consistencia, luego rendimiento. El hábito de aparecer es más importante que la calidad al principio.</p></div>
+        <div class="tkcard reveal"><span class="tkicon">🔒</span><h4>Mecanismo de compromiso</h4><p>Tomá una decisión hoy que controle tu comportamiento mañana. Automatizá lo que podas.</p></div>
+        <div class="tkcard reveal"><span class="tkicon">📅</span><h4>Nunca falles dos veces seguidas</h4><p>Fallar una vez es un accidente. Fallar dos veces es el inicio de un nuevo mal hábito.</p></div>
+        <div class="tkcard reveal"><span class="tkicon">🎯</span><h4>Elegí el juego correcto</h4><p>El éxito no viene de ser el mejor en algo masivo — viene de encontrar dónde tus fortalezas tienen ventaja.</p></div>
+        <div class="tkcard reveal"><span class="tkicon">🥣</span><h4>La zona del 4% más difícil</h4><p>La motivación máxima está justo en el límite de tus habilidades. Ni muy fácil, ni muy difícil.</p></div>
+        <div class="tkcard reveal"><span class="tkicon">❤️</span><h4>Enamoráte del aburrimiento</h4><p>La maestría es repetir lo mismo miles de veces. Los profesionales trabajan aunque no tengan ganas.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="ctain">
+      <div class="slabel reveal">Seguí aprendiendo</div>
+      <h2 class="stitle reveal">¿Querés más <span>resúmenes?</span></h2>
+      <p class="ctasub reveal">Cada semana subo un nuevo resumen en YouTube. Ideas que transforman en el formato que preferís.</p>
+      <div class="ctabtns reveal">
+        <a href="https://youtube.com" target="_blank" class="btnp">Ver video en YouTube ↗</a>
+        <a href="/#resumenes" class="btns">← Ver todos los resúmenes</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <a href="/" class="flogo">Brian Exequiel<span>.</span></a>
+    <span class="fcopy">© 2026 Brian Exequiel · Resumen completo de Hábitos Atómicos</span>
+    <a href="/#resumenes" class="fback">← Volver a resúmenes</a>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => {
+      const pct = Math.round((window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100);
+      document.getElementById('pf').style.width = pct + '%';
+      document.getElementById('pp').textContent = pct + '%';
+    });
+  </script>
+</BaseLayout>

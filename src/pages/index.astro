@@ -1,0 +1,888 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import { books } from '../data/books';
+import { Image } from 'astro:assets';
+import ProfileImg from '../assets/profile.png';
+---
+
+<BaseLayout title="Brian Exequiel — Libros que transforman">
+  <Nav />
+
+  <style>
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: #f5f5f7;
+      padding: 0 60px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 70%);
+      top: 50%; left: 30%;
+      transform: translate(-50%, -50%);
+      animation: pulse 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      padding: 110px 0 80px;
+    }
+    .hero-text { text-align: left; }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(37,99,235,0.08);
+      border: 1px solid rgba(37,99,235,0.18);
+      border-radius: 100px;
+      padding: 7px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s ease forwards;
+      opacity: 0;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 5vw, 72px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: var(--text-dark);
+      margin-bottom: 22px;
+      animation: fadeUp 0.8s ease 0.15s forwards;
+      opacity: 0;
+    }
+    .hero h1 .c-blue { color: var(--blue); }
+    .hero-sub {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.7;
+      max-width: 460px;
+      margin-bottom: 40px;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+      opacity: 0;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s ease 0.45s forwards;
+      opacity: 0;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+      padding: 15px 34px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(37,99,235,0.28); }
+    .btn-secondary {
+      color: var(--blue);
+      padding: 15px 20px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-secondary:hover { color: var(--blue-light); }
+    .hero-social {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+      opacity: 0;
+    }
+    .hero-social span { font-size: 12px; color: var(--text-light); letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; white-space: nowrap; }
+    .social-icons { display: flex; gap: 10px; }
+    .social-icon {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0,0,0,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-mid);
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.2s;
+      background: white;
+    }
+    .social-icon:hover { 
+      background: var(--blue); 
+      color: white; 
+      border-color: var(--blue); 
+      transform: translateY(-2px); 
+      box-shadow: 0 8px 20px rgba(37,99,235,0.25); 
+    }
+    .hero-photo-col {
+      display: flex;
+      justify-content: end;
+      align-items: center;
+      position: relative;
+      animation: fadeUp 0.9s ease 0.2s forwards;
+      opacity: 0;
+    }
+    .hero-photo-wrap { 
+      position: relative; 
+      width: 460px;
+      height: 460px; 
+    }
+    .hero-photo-wrap::before {
+      content: '';
+      position: absolute;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(192,38,211,0.12));
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      filter: blur(30px);
+    }
+    .hero-photo-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 32px;
+      overflow: hidden;
+    }
+    .hero-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top; /* ← cambiá esto según necesites */
+    display: block;
+}
+    .hero-badge, .hero-badge-2 {
+      position: absolute;
+      background: white;
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 16px 50px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 2;
+    }
+    .hero-badge { bottom: -14px; left: -20px; min-width: 190px; animation: floatBadge 4s ease-in-out infinite; }
+    .hero-badge-2 { top: 30px; right: -20px; min-width: 170px; animation: floatBadge 4s ease-in-out 2s infinite; }
+    @keyframes floatBadge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .badge-icon { font-size: 28px; line-height: 1; }
+    .badge-text { display: flex; flex-direction: column; }
+    .badge-num { font-size: 16px; font-weight: 800; color: var(--text-dark); letter-spacing: -0.04em; line-height: 1.1; }
+    .badge-label { font-size: 11px; font-weight: 400; color: var(--text-light); margin-top: 1px; }
+
+    /* ─── FEATURES ─── */
+    .features { background: white; padding: 60px; }
+    .features-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .feat-card { background: var(--off-white); border-radius: 18px; padding: 28px 24px; border: 1px solid rgba(0,0,0,0.06); transition: all 0.25s; }
+    .feat-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.08); }
+    .feat-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+    .feat-card p { font-size: 15px; font-weight: 400; color: var(--text-dark); line-height: 1.55; }
+    .feat-card p strong { font-weight: 700; }
+    .c-blue { color: var(--blue); font-weight: 600; }
+    .c-green { color: var(--green); font-weight: 600; }
+    .c-magenta { color: var(--magenta); font-weight: 600; }
+    .c-orange { color: var(--orange); font-weight: 600; }
+
+    /* ─── SHARED SECTION ─── */
+    .section { padding: 110px 60px; max-width: 1200px; margin: 0 auto; }
+    .section-label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .section-label::after { content: ''; display: inline-block; width: 28px; height: 2px; background: currentColor; opacity: 0.4; border-radius: 2px; }
+    .section-label.blue { color: var(--blue); }
+    .section-title { font-size: clamp(30px, 4vw, 50px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.08; color: var(--text-dark); max-width: 560px; margin-bottom: 52px; }
+    .section-title .c-blue { color: var(--blue); font-weight: 800; }
+    .section-title .c-green { color: var(--green); font-weight: 800; }
+
+    /* ─── ABOUT ─── */
+    #sobre-mi { background: var(--off-white); padding: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
+    .about-visual {
+      background: linear-gradient(140deg, #dbeafe 0%, #ede9fe 50%, #fce7f3 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; min-height: 440px;
+    }
+    .about-visual::before {
+      content: ''; position: absolute; width: 280px; height: 280px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 70%);
+      top: 30%; left: 40%; transform: translate(-50%,-50%);
+    }
+    .avatar-circle {
+      width: 180px; height: 180px; border-radius: 50%;
+      background: linear-gradient(145deg, var(--blue), var(--magenta));
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 1;
+      box-shadow: 0 30px 80px rgba(37,99,235,0.35);
+      overflow: hidden;
+    }
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+    }
+    .avatar-initial { font-size: 72px; font-weight: 800; color: white; letter-spacing: -0.05em; line-height: 1; }
+    .about-content { display: flex; flex-direction: column; justify-content: center; padding: 80px; }
+    .about-content p { font-size: 16px; font-weight: 300; color: var(--text-mid); line-height: 1.75; margin-bottom: 16px; }
+    .about-content strong { font-weight: 700; color: var(--text-dark); }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .tag { background: white; border: 1.5px solid rgba(0,0,0,0.07); border-radius: 100px; padding: 7px 16px; font-size: 13px; color: var(--text-mid); font-weight: 500; transition: all 0.2s; cursor: default; }
+    .tag:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* ─── BOOKS ─── */
+    #resumenes { background: white; }
+    .books-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; flex-wrap: wrap; gap: 20px; }
+    .books-header .section-title { margin-bottom: 0; }
+    .books-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .book-card {
+      border-radius: 18px; overflow: hidden; cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.25,0.46,0.45,0.94);
+      text-decoration: none; color: inherit; display: block;
+      background: var(--off-white); border: 1px solid rgba(0,0,0,0.06);
+    }
+    .book-card:hover { transform: translateY(-6px); box-shadow: 0 24px 64px rgba(0,0,0,0.1); border-color: transparent; }
+    .book-cover { height: 200px; display: flex; align-items: center; justify-content: center; }
+    .book-cover-inner {
+      width: 108px; height: 152px; border-radius: 6px;
+      box-shadow: -6px 8px 28px rgba(0,0,0,0.28);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; padding: 14px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .book-cover-inner::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg,rgba(255,255,255,0.18) 0%,transparent 55%); }
+    .book-cover-title { font-size: 11px; font-weight: 700; color: white; line-height: 1.3; position: relative; z-index: 1; }
+    .book-cover-author { font-size: 9px; color: rgba(255,255,255,0.7); margin-top: 5px; position: relative; z-index: 1; font-weight: 400; }
+    /* Céntrate custom cover */
+    .bg-centrate { background: linear-gradient(160deg,#f0f0f0,#e0e0e0); }
+    .book3d-centrate {
+      width:100%; height:100%;
+      transform-style:preserve-3d;
+      transform:rotateY(-22deg) rotateX(3deg);
+      transition:transform 0.5s;
+      position:relative;
+    }
+
+    .theme-1 { background: linear-gradient(145deg,#1d4ed8,#1e40af); }
+    .bg-1  { background: linear-gradient(160deg,#dbeafe,#bfdbfe); }
+    .theme-2 { background: linear-gradient(145deg,#15803d,#166534); }
+    .bg-2  { background: linear-gradient(160deg,#dcfce7,#bbf7d0); }
+    .theme-3 { background: linear-gradient(145deg,#a21caf,#86198f); }
+    .bg-3  { background: linear-gradient(160deg,#fae8ff,#f5d0fe); }
+    .theme-4 { background: linear-gradient(145deg,#c2410c,#9a3412); }
+    .bg-4  { background: linear-gradient(160deg,#ffedd5,#fed7aa); }
+    .theme-5 { background: linear-gradient(145deg,#0369a1,#075985); }
+    .bg-5  { background: linear-gradient(160deg,#e0f2fe,#bae6fd); }
+    .theme-6 { background: linear-gradient(145deg,#7c3aed,#6d28d9); }
+    .bg-6  { background: linear-gradient(160deg,#ede9fe,#ddd6fe); }
+    .book-body { padding: 22px 22px 14px; }
+    .book-category { font-size: 11px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 6px; }
+    .book-category.blue    { color: var(--blue); }
+    .book-category.green   { color: var(--green); }
+    .book-category.magenta { color: var(--magenta); }
+    .book-category.orange  { color: var(--orange); }
+    .book-category.sky     { color: #c05e1a; }
+    .book-category.violet  { color: #7c3aed; }
+    .book-title  { font-size: 17px; font-weight: 700; color: var(--text-dark); letter-spacing: -0.03em; margin-bottom: 4px; line-height: 1.25; }
+    .book-author { font-size: 13px; color: var(--text-light); margin-bottom: 12px; }
+    .book-excerpt { font-size: 13px; color: var(--text-mid); line-height: 1.65; font-weight: 300; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .book-footer { padding: 14px 22px; border-top: 1px solid rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: center; }
+    .read-time { font-size: 12px; color: var(--text-light); }
+    .read-link { font-size: 13px; font-weight: 600; color: var(--blue); display: flex; align-items: center; gap: 4px; transition: gap 0.2s; }
+    .book-card:hover .read-link { gap: 9px; }
+    .read-link.sky { color: #c05e1a; }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      z-index: 200; display: flex; align-items: center; justify-content: center;
+      padding: 24px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: white; border-radius: 24px; max-width: 680px; width: 100%;
+      max-height: 88vh; overflow-y: auto;
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+      scrollbar-width: none;
+    }
+    .modal::-webkit-scrollbar { display: none; }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+    .modal-header { height: 200px; display: flex; align-items: center; justify-content: center; position: relative; border-radius: 24px 24px 0 0; overflow: hidden; }
+    .modal-close {
+      position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.22); backdrop-filter: blur(8px); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; color: white; font-size: 17px;
+      transition: background 0.2s; font-family: 'Poppins', sans-serif;
+    }
+    .modal-close:hover { background: rgba(255,255,255,0.38); }
+    .modal-body { padding: 36px 40px; }
+    .modal-cat { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+    .modal-cat.blue    { color: var(--blue); }
+    .modal-cat.green   { color: var(--green); }
+    .modal-cat.magenta { color: var(--magenta); }
+    .modal-cat.orange  { color: var(--orange); }
+    .modal-cat.sky     { color: #c05e1a; }
+    .modal-cat.violet  { color: #7c3aed; }
+    .modal-title  { font-size: 30px; font-weight: 800; letter-spacing: -0.04em; color: var(--text-dark); line-height: 1.12; margin-bottom: 6px; }
+    .modal-author { font-size: 14px; color: var(--text-light); margin-bottom: 28px; }
+    .modal-divider { height: 1px; background: rgba(0,0,0,0.07); margin-bottom: 28px; }
+    .modal-section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-light); margin-bottom: 12px; }
+    .modal-text { font-size: 15px; font-weight: 300; color: var(--text-mid); line-height: 1.8; margin-bottom: 28px; }
+    .modal-lessons { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .lesson-item { display: flex; gap: 14px; align-items: flex-start; }
+    .lesson-num { width: 26px; height: 26px; border-radius: 50%; background: var(--off-white); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--text-mid); flex-shrink: 0; margin-top: 2px; }
+    .lesson-text { font-size: 14px; font-weight: 300; color: var(--text-mid); line-height: 1.65; }
+    .modal-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .modal-btn-primary { background: var(--blue); color: white; padding: 13px 26px; border-radius: 100px; font-size: 14px; font-weight: 600; text-decoration: none; transition: all 0.2s; display: inline-block; font-family: 'Poppins', sans-serif; }
+    .modal-btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+    .modal-btn-secondary { background: var(--off-white); color: var(--text-dark); padding: 13px 26px; border-radius: 100px; font-size: 14px; font-weight: 500; text-decoration: none; transition: all 0.2s; display: inline-block; font-family: 'Poppins', sans-serif; }
+    .modal-btn-secondary:hover { background: var(--light-gray); }
+
+    /* ─── YOUTUBE ─── */
+    #youtube { background: linear-gradient(135deg, #fff1f1 0%, #ffe4e4 50%, #ffd6d6 100%); padding: 0; }
+    .yt-inner { max-width: 1200px; margin: 0 auto; padding: 110px 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .yt-content .section-label { color: #ef4444; }
+    .yt-content .section-label::after { background: #ef4444; }
+    .yt-btn { display: inline-flex; align-items: center; gap: 10px; background: #FF0000; color: white; padding: 15px 30px; border-radius: 100px; font-size: 15px; font-weight: 600; text-decoration: none; transition: all 0.25s; font-family: 'Poppins', sans-serif; }
+    .yt-btn:hover { background: #cc0000; transform: translateY(-2px); box-shadow: 0 16px 40px rgba(255,0,0,0.3); }
+    .yt-card { background: white; border: 1px solid rgba(0,0,0,0.07); border-radius: 18px; overflow: hidden; transition: all 0.25s; }
+    .yt-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+    .yt-thumb { height: 190px; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg,#2d3748,#1a202c); }
+    .yt-play { width: 62px; height: 62px; border-radius: 50%; background: rgba(255,0,0,0.85); display: flex; align-items: center; justify-content: center; font-size: 20px; color: white; cursor: pointer; transition: all 0.2s; border: none; }
+    .yt-play:hover { background: #FF0000; transform: scale(1.1); box-shadow: 0 10px 30px rgba(255,0,0,0.35); }
+    .yt-card-body { padding: 22px; }
+    .yt-card-title { font-size: 18px; font-weight: 700; color: var(--text-dark); letter-spacing: -0.03em; margin-bottom: 6px; line-height: 1.3; }
+    .yt-card-sub { font-size: 13px; color: var(--text-light); }
+
+    /* ─── NEWSLETTER ─── */
+    #newsletter { background: linear-gradient(140deg, #dbeafe 0%, #fae8ff 50%, #dcfce7 100%); }
+    .newsletter-inner { text-align: center; max-width: 540px; margin: 0 auto; }
+    .newsletter-inner .section-label { justify-content: center; color: var(--blue); }
+    .newsletter-inner .section-label::after { display: none; }
+    .newsletter-inner .section-title { text-align: center; max-width: 460px; margin: 0 auto 16px; }
+    .newsletter-sub { font-size: 16px; font-weight: 300; color: var(--text-mid); line-height: 1.65; margin-bottom: 36px; }
+    .email-form { display: flex; gap: 10px; max-width: 420px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
+    .email-input { flex: 1; min-width: 210px; padding: 15px 22px; border-radius: 100px; border: 1.5px solid rgba(0,0,0,0.1); background: white; font-size: 14px; font-family: 'Poppins', sans-serif; color: var(--text-dark); outline: none; transition: all 0.2s; }
+    .email-input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+    .email-input::placeholder { color: var(--text-light); }
+    .email-submit { background: var(--blue); color: white; padding: 15px 26px; border-radius: 100px; border: none; font-size: 14px; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .email-submit:hover { background: var(--blue-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(37,99,235,0.28); }
+    .newsletter-note { font-size: 12px; color: var(--text-light); margin-top: 16px; }
+
+    /* ─── FOOTER ─── */
+    footer { background: linear-gradient(135deg,#eff6ff 0%,#dbeafe 50%,#e0e7ff 100%); padding: 48px 60px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; border-top: 1px solid rgba(37,99,235,0.1); }
+    .footer-logo { font-size: 20px; font-weight: 800; color: var(--text-dark); letter-spacing: -0.04em; }
+    .footer-logo span { color: var(--blue); }
+    .footer-copy { font-size: 13px; color: var(--text-light); }
+    .footer-social { display: flex; gap: 12px; }
+    .footer-social a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; color: var(--text-mid); font-size: 13px; text-decoration: none; transition: all 0.2s; background: rgba(255,255,255,0.6); }
+    .footer-social a:hover { border-color: var(--blue); color: var(--blue); background: white; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      .hero { padding: 0 24px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 100px 0 60px; }
+      .hero-text { display: flex; flex-direction: column; align-items: center; text-align: center; }
+      .hero-sub { max-width: 100%; }
+      .hero-actions, .hero-social { justify-content: center; }
+      .hero-photo-wrap { max-width: 380px; max-height: 380px; }
+      .hero-photo-col { justify-content: center; }
+      .hero-badge  { left: -8px; bottom: -8px; min-width: 160px; }
+      .hero-badge-2 { right: -8px; top: 16px; min-width: 150px; }
+      .features { padding: 40px 24px; }
+      .features-inner { grid-template-columns: repeat(2,1fr); }
+      .section { padding: 72px 24px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-visual { min-height: 280px; }
+      .about-content { padding: 36px 24px; }
+      .books-grid { grid-template-columns: repeat(2,1fr); }
+      .yt-inner { grid-template-columns: 1fr; padding: 72px 24px; gap: 36px; }
+      footer { padding: 36px 24px; flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 768px) {
+      .hero { padding: 0 20px; }
+      .hero-inner { padding: 90px 0 50px; gap: 30px; }
+      .hero h1 { font-size: clamp(32px, 8vw, 48px); }
+      .hero-sub { font-size: 15px; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 100%; max-width: 280px; text-align: center; justify-content: center; }
+      .hero-photo-wrap { width: 300px; height: 300px; }
+      .hero-badge { min-width: 140px; padding: 10px 14px; }
+      .hero-badge-2 { min-width: 130px; padding: 10px 14px; }
+      .badge-num { font-size: 14px; }
+      .badge-label { font-size: 10px; }
+      .features { padding: 36px 20px; }
+      .features-inner { grid-template-columns: 1fr; gap: 12px; }
+      .feat-card { padding: 24px 20px; }
+      .section { padding: 60px 20px; }
+      .section-title { font-size: clamp(26px, 6vw, 36px); margin-bottom: 36px; }
+      .about-content { padding: 32px 20px; }
+      .about-content p { font-size: 15px; }
+      .books-grid { grid-template-columns: 1fr; }
+      .book-cover { height: 180px; }
+      .yt-inner { padding: 60px 20px; gap: 28px; }
+      .yt-content p { font-size: 15px; }
+      .yt-card { margin: 0 auto; max-width: 400px; }
+      .newsletter-inner { padding: 0 10px; }
+      .email-form { flex-direction: column; align-items: stretch; }
+      .email-input { min-width: 100%; }
+      footer { padding: 32px 20px; gap: 20px; }
+      .footer-logo { font-size: 18px; }
+      .footer-copy { font-size: 12px; }
+    }
+    @media (max-width: 560px) {
+      .hero h1 { font-size: clamp(28px, 7vw, 40px); }
+      .hero-tag { font-size: 11px; padding: 6px 14px; }
+      .hero-sub { font-size: 14px; line-height: 1.6; }
+      .hero-photo-wrap { width: 260px; height: 260px; }
+      .hero-badge { left: -4px; bottom: -4px; min-width: 120px; }
+      .hero-badge-2 { right: -4px; top: 10px; min-width: 110px; }
+      .badge-icon { font-size: 22px; }
+      .badge-num { font-size: 13px; }
+      .badge-label { font-size: 9px; }
+      .feat-card { padding: 20px 16px; }
+      .feat-icon { font-size: 24px; margin-bottom: 10px; }
+      .feat-card p { font-size: 14px; }
+      .section { padding: 48px 16px; }
+      .section-label { font-size: 11px; }
+      .section-title { font-size: clamp(24px, 6vw, 32px); margin-bottom: 28px; }
+      .about-visual { min-height: 220px; }
+      .avatar-circle { width: 140px; height: 140px; }
+      .avatar-circle img { object-position: center center; }
+      .avatar-initial { font-size: 56px; }
+      .about-content { padding: 28px 16px; }
+      .about-content p { font-size: 14px; }
+      .about-tags { gap: 8px; margin-top: 20px; }
+      .tag { padding: 6px 12px; font-size: 12px; }
+      .books-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .book-body { padding: 18px 18px 12px; }
+      .book-title { font-size: 16px; }
+      .book-excerpt { font-size: 12px; }
+      .book-footer { padding: 12px 18px; }
+      .yt-content h2 { font-size: clamp(24px, 6vw, 32px); }
+      .yt-btn { padding: 12px 24px; font-size: 14px; }
+      .yt-thumb { height: 160px; }
+      .yt-play { width: 52px; height: 52px; font-size: 18px; }
+      .yt-card-title { font-size: 16px; }
+      .newsletter-sub { font-size: 15px; }
+      .email-input { padding: 13px 18px; font-size: 13px; }
+      .email-submit { padding: 13px 20px; font-size: 13px; }
+      .modal { max-width: 95%; border-radius: 20px; }
+      .modal-header { height: 160px; border-radius: 20px 20px 0 0; }
+      .modal-body { padding: 24px 20px; }
+      .modal-title { font-size: 22px; }
+      .modal-author { font-size: 13px; }
+      .modal-text { font-size: 14px; }
+      .lesson-text { font-size: 13px; }
+      .modal-cta { flex-direction: column; }
+      .modal-btn-primary, .modal-btn-secondary { width: 100%; text-align: center; }
+    }
+    @media (max-width: 380px) {
+      .hero { padding: 0 16px; }
+      .hero-inner { padding: 80px 0 40px; }
+      .hero h1 { font-size: clamp(24px, 7vw, 32px); }
+      .hero-tag { font-size: 10px; padding: 5px 12px; }
+      .hero-sub { font-size: 13px; }
+      .btn-primary, .btn-secondary { padding: 12px 20px; font-size: 13px; }
+      .hero-photo-wrap { width: 220px; height: 220px; }
+      .hero-badge, .hero-badge-2 { display: none; }
+      .features { padding: 28px 16px; }
+      .feat-card { padding: 18px 14px; }
+      .feat-icon { font-size: 22px; }
+      .feat-card p { font-size: 13px; }
+      .section { padding: 40px 16px; }
+      .section-title { font-size: clamp(22px, 6vw, 28px); }
+      .about-content { padding: 24px 16px; }
+      .about-content p { font-size: 13px; }
+      .book-cover { height: 160px; }
+      .book-cover-inner { width: 90px; height: 128px; }
+      .book-body { padding: 16px 16px 10px; }
+      .book-title { font-size: 15px; }
+      .book-author { font-size: 12px; }
+      .book-excerpt { font-size: 11px; }
+      .yt-inner { padding: 40px 16px; }
+      .yt-thumb { height: 140px; }
+      .yt-card-title { font-size: 15px; }
+      .yt-card-sub { font-size: 12px; }
+      .newsletter-inner .section-title { font-size: clamp(22px, 6vw, 28px); }
+      .newsletter-sub { font-size: 14px; }
+      .email-input { padding: 12px 16px; }
+      .email-submit { padding: 12px 18px; }
+      footer { padding: 28px 16px; }
+      .footer-logo { font-size: 16px; }
+      .footer-copy { font-size: 11px; }
+      .footer-social a { width: 32px; height: 32px; font-size: 12px; }
+    }
+  </style>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-tag">📚 Creador de contenido sobre libros</div>
+        <h1>Los libros que<br><span class="c-blue">cambian vidas,</span><br>en tu <span class="c-blue">feed.</span></h1>
+        <p class="hero-sub">Transformo los mejores libros del mundo en contenido que podés consumir en minutos — para que leer sea parte de tu día.</p>
+        <div class="hero-actions">
+          <a href="#resumenes" class="btn-primary">Ver resúmenes</a>
+          <a href="#sobre-mi" class="btn-secondary">Conocerme →</a>
+        </div>
+        <div class="hero-social">
+          <span>Seguime en</span>
+          <div class="social-icons">
+            <a href="https://instagram.com" target="_blank" class="social-icon" title="Instagram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://youtube.com" target="_blank" class="social-icon" title="YouTube">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://tiktok.com" target="_blank" class="social-icon" title="TikTok">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+            </a>
+            <a href="https://twitter.com" target="_blank" class="social-icon" title="Twitter / X">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://threads.net" target="_blank" class="social-icon" title="Threads">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.858 1.205 8.61.024 12.19 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.455-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.365-.89h-.048c-.833 0-1.77.237-2.405 1.012l-1.61-1.39c.94-1.09 2.227-1.83 3.996-1.83h.052c3.195.024 5.097 1.976 5.287 5.388.108.026.216.053.321.082 1.315.36 2.356 1.07 3.011 2.06.94 1.408 1.095 3.399-.044 5.302C17.427 23.116 15.196 24 12.186 24zm-.244-8.574c-.826.048-1.454.267-1.816.634-.286.295-.413.68-.373 1.119.06 1.148 1.297 1.489 2.14 1.439 1.114-.063 1.952-.568 2.49-1.502.333-.574.528-1.295.582-2.154a11.26 11.26 0 0 0-3.023.464z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: photo -->
+      <div class="hero-photo-col">
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-frame">
+            <img src="/public/assets/profile.png" alt="Foto de Brian Exequiel" />
+          </div>
+          <div class="hero-badge">
+            <span class="badge-icon">📚</span>
+            <div class="badge-text">
+              <span class="badge-num">50+ libros</span>
+              <span class="badge-label">resumidos</span>
+            </div>
+          </div>
+          <div class="hero-badge-2">
+            <span class="badge-icon">🔥</span>
+            <div class="badge-text">
+              <span class="badge-num">+10K seguidores</span>
+              <span class="badge-label">en redes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="features-inner">
+      <div class="feat-card reveal">
+        <span class="feat-icon">📖</span>
+        <p><strong>Resúmenes profundos</strong> — No bullet points vacíos. <span class="c-blue">Ideas que realmente cambian</span> cómo pensás.</p>
+      </div>
+      <div class="feat-card reveal">
+        <span class="feat-icon">⏱</span>
+        <p><strong>En minutos, no horas</strong> — Cada resumen está <span class="c-green">diseñado para ser consumido</span> en tu pausa del día.</p>
+      </div>
+      <div class="feat-card reveal">
+        <span class="feat-icon">🎯</span>
+        <p><strong>Lo más aplicable</strong> — Filtro lo que importa y <span class="c-magenta">descarto el relleno</span> para que solo leas lo que vale.</p>
+      </div>
+      <div class="feat-card reveal">
+        <span class="feat-icon">📺</span>
+        <p><strong>Video + texto</strong> — Cada libro tiene su resumen en <span class="c-orange">formato que preferís</span> consumir.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="sobre-mi">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="avatar-circle">
+          <img src="/public/assets/img.jpg" alt="Foto de Brian Exequiel" />
+          <!-- <span class="avatar-initial">B</span> -->
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-label blue reveal">Sobre mí</div>
+        <h2 class="section-title reveal">Hola, soy Brian <span class="c-blue">Exequiel.</span></h2>
+        <p class="reveal">Soy creador de contenido enfocado en <strong>libros que transforman vidas</strong>. Mi misión es simple: hacer que las ideas más poderosas del mundo estén al alcance de todos.</p>
+        <p class="reveal">Empecé a leer en serio hace algunos años y me di cuenta que <strong>la mayoría de la gente no lee</strong> — no por falta de ganas, sino por falta de tiempo y formato. Decidí cambiar eso.</p>
+        <p class="reveal">Cada semana transformo un libro en contenido visual, claro y accionable. Para que vos puedas aplicar esas ideas sin tener que leer 300 páginas.</p>
+        <div class="about-tags reveal">
+          <span class="tag">📚 Lector voraz</span>
+          <span class="tag">🎥 Creador de contenido</span>
+          <span class="tag">🧠 Desarrollo personal</span>
+          <span class="tag">📈 Productividad</span>
+          <span class="tag">🌍 Argentina</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKS -->
+  <section id="resumenes">
+    <div class="section">
+      <div class="books-header">
+        <div>
+          <div class="section-label blue reveal">Resúmenes</div>
+          <h2 class="section-title reveal">Ideas que te van a <span class="c-blue">cambiar.</span></h2>
+        </div>
+      </div>
+      <div class="books-grid">
+        {books.map((book, i) => (
+          <a
+            class="book-card reveal"
+            href={book.slug ? `/${book.slug}` : '#'}
+            onclick={!book.slug ? `openModal(${i}); return false;` : undefined}
+          >
+            {book.slug === 'centrate' ? (
+              <!-- Custom 3D cover for Céntrate -->
+              <div class="book-cover bg-centrate">
+                <div style="position:relative;width:108px;height:152px;perspective:700px;">
+                  <div class="book3d-centrate"
+                       onmouseover="this.style.transform='rotateY(-8deg) rotateX(2deg)'"
+                       onmouseout="this.style.transform='rotateY(-22deg) rotateX(3deg)'">
+                    <!-- Spine -->
+                    <div style="position:absolute;left:-10px;top:0;bottom:0;width:10px;background:linear-gradient(to right,#1a1a2e,#2d2d44);border-radius:3px 0 0 3px;box-shadow:-3px 0 8px rgba(0,0,0,0.35);"></div>
+                    <!-- Front cover -->
+                    <div style="position:absolute;inset:0;background:#ffffff;border-radius:3px 8px 8px 3px;box-shadow:-6px 10px 28px rgba(0,0,0,0.35);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:7px 6px 6px;">
+                      <!-- Gloss -->
+                      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.4) 0%,transparent 50%);pointer-events:none;z-index:10;"></div>
+                      <!-- Title -->
+                      <div style="font-family:Poppins,sans-serif;font-size:8.5px;font-weight:900;color:#1a1a1a;letter-spacing:-0.02em;text-align:center;line-height:1.1;z-index:1;">CÉNTRATE</div>
+                      <div style="font-family:Poppins,sans-serif;font-size:5.5px;font-weight:700;color:#1a1a1a;letter-spacing:0em;text-align:center;line-height:1.2;z-index:1;margin-bottom:3px;">(DEEP WORK)</div>
+                      <!-- Lamp SVG -->
+                      <svg width="54" height="46" viewBox="0 0 110 95" style="z-index:1;flex-shrink:0;">
+                        <!-- Light cone -->
+                        <polygon points="32,42 78,42 90,78 20,78" fill="#ffe066" opacity="0.85"/>
+                        <!-- Lamp head -->
+                        <ellipse cx="55" cy="38" rx="26" ry="9" fill="#2d2d3a"/>
+                        <rect x="29" y="30" width="52" height="10" rx="5" fill="#2d2d3a"/>
+                        <!-- Arm 1 -->
+                        <line x1="81" y1="35" x2="95" y2="55" stroke="#2d2d3a" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Elbow circle -->
+                        <circle cx="95" cy="55" r="4" fill="#2d2d3a"/>
+                        <!-- Arm 2 -->
+                        <line x1="95" y1="55" x2="88" y2="82" stroke="#2d2d3a" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Base joint -->
+                        <circle cx="88" cy="82" r="4.5" fill="#2d2d3a"/>
+                        <!-- Base -->
+                        <rect x="72" y="86" width="32" height="7" rx="3.5" fill="#2d2d3a"/>
+                      </svg>
+                      <!-- Subtitle -->
+                      <div style="font-family:Poppins,sans-serif;font-size:4.2px;font-weight:700;color:#1a1a1a;text-align:center;line-height:1.35;z-index:1;margin-top:1px;">LAS CUATRO REGLAS<br/>PARA EL ÉXITO</div>
+                      <!-- Author -->
+                      <div style="font-family:Poppins,sans-serif;font-size:5px;font-weight:700;color:#1a1a1a;text-align:center;margin-top:auto;z-index:1;">Cal Newport</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div class={`book-cover ${book.bg}`}>
+                <div class={`book-cover-inner ${book.theme}`}>
+                  <span class="book-cover-title">{book.title}</span>
+                  <span class="book-cover-author">{book.author}</span>
+                </div>
+              </div>
+            )}
+            <div class="book-body">
+              <div class={`book-category ${book.catClass}`}>{book.category}</div>
+              <div class="book-title">{book.title}</div>
+              <div class="book-author">{book.author}</div>
+              <div class="book-excerpt">{book.excerpt}</div>
+            </div>
+            <div class="book-footer">
+              <span class="read-time">⏱ {book.readTime}</span>
+              <span class={`read-link ${book.catClass === 'sky' ? 'sky' : ''}`}>Leer →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- YOUTUBE -->
+  <section id="youtube">
+    <div class="yt-inner">
+      <div class="yt-content reveal">
+        <div class="section-label" style="color:#ef4444">YouTube</div>
+        <h2 class="section-title">Mirá los resúmenes<br>en <span style="color:#ef4444">video.</span></h2>
+        <p style="font-size:16px;font-weight:300;color:var(--text-mid);line-height:1.75;margin-bottom:36px;">Cada semana subo un nuevo video con el resumen y las lecciones más importantes de un libro. Ideas profundas en formato visual y dinámico.</p>
+        <a href="https://youtube.com" target="_blank" class="yt-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          Ver canal
+        </a>
+      </div>
+      <div class="yt-visual reveal">
+        <div class="yt-card">
+          <div class="yt-thumb"><button class="yt-play">▶</button></div>
+          <div class="yt-card-body">
+            <div class="yt-card-title">Hábitos Atómicos — Lo que nadie te cuenta</div>
+            <div class="yt-card-sub">12 minutos · 1.2K vistas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section id="newsletter">
+    <div class="section">
+      <div class="newsletter-inner">
+        <div class="section-label reveal">Newsletter semanal</div>
+        <h2 class="section-title reveal">Una idea poderosa,<br><span class="c-blue">cada semana.</span></h2>
+        <p class="newsletter-sub reveal">Recibí en tu mail el resumen de un libro + la lección que más me impactó. Sin spam, solo ideas que valen la pena.</p>
+        <div class="email-form reveal">
+          <input type="email" class="email-input" placeholder="tu@email.com" />
+          <button class="email-submit" id="subscribeBtn">Suscribirme</button>
+        </div>
+        <p class="newsletter-note">📩 Cada domingo · Sin spam · Cancelás cuando quieras</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Brian Exequiel<span>.</span></div>
+    <span class="footer-copy">© 2026 Brian Exequiel. Todos los derechos reservados.</span>
+    <div class="footer-social">
+      <a href="https://instagram.com" target="_blank" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+      <a href="https://youtube.com" target="_blank" title="YouTube"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+      <a href="https://tiktok.com" target="_blank" title="TikTok"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+      <a href="https://twitter.com" target="_blank" title="Twitter / X"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a href="https://threads.net" target="_blank" title="Threads"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.858 1.205 8.61.024 12.19 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.455-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.365-.89h-.048c-.833 0-1.77.237-2.405 1.012l-1.61-1.39c.94-1.09 2.227-1.83 3.996-1.83h.052c3.195.024 5.097 1.976 5.287 5.388.108.026.216.053.321.082 1.315.36 2.356 1.07 3.011 2.06.94 1.408 1.095 3.399-.044 5.302C17.427 23.116 15.196 24 12.186 24zm-.244-8.574c-.826.048-1.454.267-1.816.634-.286.295-.413.68-.373 1.119.06 1.148 1.297 1.489 2.14 1.439 1.114-.063 1.952-.568 2.49-1.502.333-.574.528-1.295.582-2.154a11.26 11.26 0 0 0-3.023.464z"/></svg></a>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+    <div class="modal" id="modal">
+      <div class="modal-header" id="modalHeader">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div class="book-cover-inner" id="modalCover" style="width:128px;height:182px;">
+          <span class="book-cover-title" id="modalCoverTitle"></span>
+          <span class="book-cover-author" id="modalCoverAuthor"></span>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-cat" id="modalCat"></div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-author" id="modalAuthor"></div>
+        <div class="modal-divider"></div>
+        <div class="modal-section-label">Resumen</div>
+        <div class="modal-text" id="modalText"></div>
+        <div class="modal-section-label">Lecciones clave</div>
+        <div class="modal-lessons" id="modalLessons"></div>
+        <div class="modal-cta">
+          <a href="https://youtube.com" target="_blank" class="modal-btn-primary">Ver video en YouTube ↗</a>
+          <a href="https://instagram.com" target="_blank" class="modal-btn-secondary">Ver en Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Books data for modal (mirrors src/data/books.ts)
+    const books = [
+      { title:"Hábitos Atómicos", author:"James Clear", category:"Productividad", catClass:"blue", theme:"theme-1", bg:"bg-1",
+        text:"James Clear argumenta que el 1% de mejora diaria parece irrelevante en el momento, pero a lo largo del tiempo produce resultados extraordinarios. El verdadero secreto no está en ponerse metas ambiciosas, sino en construir sistemas sólidos. Las metas son para la dirección; los sistemas son para el progreso.",
+        lessons:["Los hábitos son el interés compuesto de la mejora personal: pequeños cambios producen grandes resultados con el tiempo.","No te enfocás en metas, te enfocás en sistemas. La meta da dirección; el sistema da progreso.","Tu identidad moldea tu comportamiento. Actuá desde la identidad de la persona que querés ser.","El ambiente importa más que la motivación. Diseñá tu entorno para que los buenos hábitos sean inevitables."]
+      },
+      { title:"El Poder del Ahora", author:"Eckhart Tolle", category:"Filosofía", catClass:"green", theme:"theme-2", bg:"bg-2",
+        text:"Tolle sostiene que la mayor parte del sufrimiento humano viene de estar atrapados en el pasado o en el futuro. El presente es el único momento real que existe. La mente egóica crea una narrativa constante que nos aleja del ser. La solución no es pensar más, sino observar los pensamientos sin identificarse con ellos.",
+        lessons:["El momento presente es lo único que realmente existe. El pasado es memoria; el futuro es imaginación.","Observá tus pensamientos en lugar de identificarte con ellos. Vos no sos tu mente.","El dolor emocional surge de resistir lo que es. Aceptar no significa renunciar, significa dejar de pelear con la realidad.","El silencio interior se encuentra encontrándose con uno mismo en cada momento."]
+      },
+      { title:"Pensar Rápido, Pensar Despacio", author:"Daniel Kahneman", category:"Psicología", catClass:"magenta", theme:"theme-3", bg:"bg-3",
+        text:"Premio Nobel de Economía, Kahneman divide la mente en dos sistemas. El Sistema 1 es rápido, intuitivo y emocional. El Sistema 2 es lento, deliberado y lógico. La mayoría de nuestras decisiones las toma el Sistema 1 sin que nos demos cuenta, generando sesgos cognitivos que nos hacen creer que somos más racionales de lo que somos.",
+        lessons:["El Sistema 1 domina la mayoría de tus decisiones. Es útil pero propenso a errores y sesgos.","El efecto halo hace que una buena primera impresión distorsione todo lo que percibís después.","Somos más aversos a las pérdidas que atraídos por las ganancias: perder $100 duele más que ganar $100.","La confianza en nuestros juicios suele ser inversa a nuestra precisión real. La humildad es más sabia."]
+      },
+      { title:"El Hombre en Busca de Sentido", author:"Viktor Frankl", category:"Filosofía", catClass:"orange", theme:"theme-4", bg:"bg-4",
+        text:"Frankl, psiquiatra y sobreviviente de cuatro campos de concentración nazis, observó que los prisioneros que sobrevivían no eran necesariamente los más fuertes, sino quienes tenían una razón para vivir. De esta observación nació la Logoterapia: la búsqueda de sentido como impulso primario del ser humano.",
+        lessons:["Entre el estímulo y la respuesta hay un espacio. En ese espacio está tu libertad y tu poder de elegir.","El sufrimiento puede tener sentido si encontramos un propósito en él. El 'para qué' transforma el dolor.","Nadie puede quitarte la última de las libertades humanas: elegir tu actitud ante cualquier circunstancia.","La felicidad no se persigue directamente; es el resultado de vivir con sentido y propósito."]
+      },
+      { title:"Cómo Ganar Amigos e Influir Sobre las Personas", author:"Dale Carnegie", category:"Negocios", catClass:"sky", theme:"theme-5", bg:"bg-5",
+        text:"Carnegie argumenta que el éxito en la vida depende en gran medida de nuestra capacidad para relacionarnos con los demás. No se trata de manipulación, sino de genuino interés en las personas, escucha activa y reconocimiento sincero.",
+        lessons:["Mostrá un interés genuino en los demás. A todos les importa más su propia historia que la tuya.","Recordá el nombre de las personas y úsalo. Para alguien, su nombre es el sonido más dulce.","Nunca critiques, condenes o te quejes. La crítica solo genera resentimiento y defensiva.","Hacé que la otra persona se sienta importante, y hacélo de manera sincera."]
+      },
+      { title:"El Quinto Acuerdo", author:"Don Miguel Ruiz", category:"Desarrollo personal", catClass:"violet", theme:"theme-6", bg:"bg-6",
+        text:"Don Miguel Ruiz retoma los cuatro acuerdos originales y añade uno más: ser escéptico pero aprender a escuchar. Los acuerdos son compromisos para liberarnos de creencias limitantes.",
+        lessons:["Sé impecable con tus palabras. Lo que decís sobre vos mismo y los demás crea tu realidad.","No tomes nada de manera personal. Lo que otros dicen es una proyección de su propia realidad.","No hagas suposiciones. Preguntá y comunicá para evitar malentendidos.","El quinto acuerdo: sé escéptico pero aprendé a escuchar. Usa la duda para cuestionar creencias."]
+      }
+    ];
+
+    function openModal(i) {
+      const b = books[i];
+      document.getElementById('modalCoverTitle').textContent = b.title;
+      document.getElementById('modalCoverAuthor').textContent = b.author;
+      document.getElementById('modalCover').className = 'book-cover-inner ' + b.theme;
+      document.getElementById('modalHeader').className = 'modal-header ' + b.bg;
+      document.getElementById('modalCat').className = 'modal-cat ' + b.catClass;
+      document.getElementById('modalCat').textContent = b.category;
+      document.getElementById('modalTitle').textContent = b.title;
+      document.getElementById('modalAuthor').textContent = 'por ' + b.author;
+      document.getElementById('modalText').textContent = b.text;
+      document.getElementById('modalLessons').innerHTML = b.lessons.map((l, n) =>
+        `<div class="lesson-item"><div class="lesson-num">${n+1}</div><div class="lesson-text">${l}</div></div>`
+      ).join('');
+      document.getElementById('modalOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('modalOverlay')) closeModal();
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // Newsletter
+    document.getElementById('subscribeBtn').addEventListener('click', () => {
+      const input = document.querySelector('.email-input');
+      const btn = document.getElementById('subscribeBtn');
+      if (input.value && input.value.includes('@')) {
+        btn.textContent = '✓ ¡Suscripto!';
+        btn.style.background = '#16a34a';
+        input.value = '';
+        setTimeout(() => { btn.textContent = 'Suscribirme'; btn.style.background = ''; }, 3000);
+      } else {
+        input.style.borderColor = '#ef4444';
+        input.style.boxShadow = '0 0 0 3px rgba(239,68,68,0.1)';
+        input.focus();
+        setTimeout(() => { input.style.borderColor = ''; input.style.boxShadow = ''; }, 2000);
+      }
+    });
+  </script>
+</BaseLayout>
