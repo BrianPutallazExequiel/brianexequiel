@@ -1,6 +1,6 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import NavBook from '../components/NavBook.astro';
+import BaseLayout from "../layouts/BaseLayout.astro"
+import NavBook from "../components/NavBook.astro"
 ---
 
 <BaseLayout
@@ -21,275 +21,1120 @@ import NavBook from '../components/NavBook.astro';
       --dw-card: #f0f0f6;
       --blue: #2563eb;
     }
-    body { color: var(--dw-text); background: white; }
+    body {
+      color: var(--dw-text);
+      background: white;
+    }
 
     /* NAV override — dark theme to match book */
-    nav { background: rgba(255,255,255,0.95) !important; }
+    nav {
+      background: rgba(255, 255, 255, 0.95) !important;
+    }
 
     /* HERO */
     .hero {
-      display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:60px;
-      padding:110px 60px 70px; max-width:1200px; margin:0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      padding: 110px 60px 70px;
+      max-width: 1200px;
+      margin: 0 auto;
     }
     .htag {
-      display:inline-flex; align-items:center; gap:8px;
-      background:rgba(245,197,24,0.12); border:1px solid rgba(245,197,24,0.4);
-      border-radius:100px; padding:7px 16px; font-size:11px; font-weight:600;
-      letter-spacing:.08em; text-transform:uppercase; color:#8a6d00;
-      margin-bottom:22px; animation:fadeUp .7s ease forwards; opacity:0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 197, 24, 0.12);
+      border: 1px solid rgba(245, 197, 24, 0.4);
+      border-radius: 100px;
+      padding: 7px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8a6d00;
+      margin-bottom: 22px;
+      animation: fadeUp 0.7s ease forwards;
+      opacity: 0;
     }
     .hero h1 {
-      font-size:clamp(36px,5vw,64px); font-weight:900; letter-spacing:-.05em;
-      line-height:1.0; margin-bottom:14px; color:var(--dw-dark);
-      animation:fadeUp .7s ease .1s forwards; opacity:0;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      margin-bottom: 14px;
+      color: var(--dw-dark);
+      animation: fadeUp 0.7s ease 0.1s forwards;
+      opacity: 0;
     }
-    .hero h1 span { color:var(--dw-accent); }
-    .hauth { font-size:15px; color:var(--dw-muted); margin-bottom:18px; animation:fadeUp .7s ease .2s forwards; opacity:0; font-weight:400; }
+    .hero h1 span {
+      color: var(--dw-accent);
+    }
+    .hauth {
+      font-size: 15px;
+      color: var(--dw-muted);
+      margin-bottom: 18px;
+      animation: fadeUp 0.7s ease 0.2s forwards;
+      opacity: 0;
+      font-weight: 400;
+    }
     .hdesc {
-      font-size:16px; font-weight:300; color:var(--dw-muted); line-height:1.75;
-      max-width:480px; margin-bottom:28px; animation:fadeUp .7s ease .3s forwards; opacity:0;
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--dw-muted);
+      line-height: 1.75;
+      max-width: 480px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.7s ease 0.3s forwards;
+      opacity: 0;
     }
-    .hmeta { display:flex; gap:10px; flex-wrap:wrap; animation:fadeUp .7s ease .4s forwards; opacity:0; }
-    .chip { background:var(--dw-card); border:1px solid rgba(0,0,0,.08); border-radius:100px; padding:7px 14px; font-size:13px; font-weight:500; color:var(--dw-muted); }
+    .hmeta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s ease 0.4s forwards;
+      opacity: 0;
+    }
+    .chip {
+      background: var(--dw-card);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 100px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--dw-muted);
+    }
 
     /* Book 3D Hero */
-    .book-col { display:flex; justify-content:center; align-items:center; animation:fadeUp .8s ease .15s forwards; opacity:0; }
-    .bwrap { position:relative; width:220px; height:320px; }
-    .book3d-hero {
-      width:200px; height:290px; transform-style:preserve-3d;
-      transform:rotateY(-25deg) rotateX(4deg); transition:transform .5s;
-      position:relative; cursor:default;
+    .book-col {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeUp 0.8s ease 0.15s forwards;
+      opacity: 0;
     }
-    .book3d-hero:hover { transform:rotateY(-10deg) rotateX(2deg); }
+    .bwrap {
+      position: relative;
+      width: 220px;
+      height: 320px;
+    }
+    .book3d-hero {
+      width: 200px;
+      height: 290px;
+      transform-style: preserve-3d;
+      transform: rotateY(-25deg) rotateX(4deg);
+      transition: transform 0.5s;
+      position: relative;
+      cursor: default;
+    }
+    .book3d-hero:hover {
+      transform: rotateY(-10deg) rotateX(2deg);
+    }
     .bspine {
-      position:absolute; left:-18px; top:0; bottom:0; width:18px;
-      background:linear-gradient(to right,#0d0d1a,#1a1a2e);
-      border-radius:4px 0 0 4px; box-shadow:-5px 0 14px rgba(0,0,0,.4);
+      position: absolute;
+      left: -18px;
+      top: 0;
+      bottom: 0;
+      width: 18px;
+      background: linear-gradient(to right, #0d0d1a, #1a1a2e);
+      border-radius: 4px 0 0 4px;
+      box-shadow: -5px 0 14px rgba(0, 0, 0, 0.4);
     }
     .bfront {
-      position:absolute; inset:0;
-      background:#ffffff;
-      border-radius:4px 12px 12px 4px;
-      box-shadow:-12px 18px 55px rgba(0,0,0,.35),2px 2px 8px rgba(0,0,0,.1);
-      display:flex; flex-direction:column; align-items:center;
-      padding:20px 16px 16px; overflow:hidden;
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      border-radius: 4px 12px 12px 4px;
+      box-shadow:
+        -12px 18px 55px rgba(0, 0, 0, 0.35),
+        2px 2px 8px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 16px;
+      overflow: hidden;
     }
     .bfront::before {
-      content:''; position:absolute; inset:0;
-      background:linear-gradient(135deg,rgba(255,255,255,0.6) 0%,transparent 55%);
-      pointer-events:none; z-index:5;
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.6) 0%,
+        transparent 55%
+      );
+      pointer-events: none;
+      z-index: 5;
     }
     .b-bestseller {
-      position:absolute; top:12px; right:12px; width:44px; height:44px;
-      background:var(--dw-accent); border-radius:50%;
-      display:flex; flex-direction:column; align-items:center; justify-content:center;
-      z-index:6; box-shadow:0 4px 12px rgba(245,197,24,.5);
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 44px;
+      height: 44px;
+      background: var(--dw-accent);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      box-shadow: 0 4px 12px rgba(245, 197, 24, 0.5);
     }
-    .b-bestseller span { font-size:4.5px; font-weight:900; color:#1a1a1a; letter-spacing:.04em; text-transform:uppercase; line-height:1.3; text-align:center; }
-    .b-title-block { text-align:center; position:relative; z-index:2; flex-shrink:0; }
-    .b-title-main { font-family:'Poppins',sans-serif; font-size:18px; font-weight:900; color:#1a1a1a; letter-spacing:-.03em; line-height:1.05; }
-    .b-title-sub  { font-family:'Poppins',sans-serif; font-size:10px; font-weight:700; color:#444; letter-spacing:.02em; margin-top:3px; }
-    .b-lamp { position:relative; z-index:2; flex:1; display:flex; align-items:center; justify-content:center; }
+    .b-bestseller span {
+      font-size: 4.5px;
+      font-weight: 900;
+      color: #1a1a1a;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .b-title-block {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+    .b-title-main {
+      font-family: "Poppins", sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: #1a1a1a;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .b-title-sub {
+      font-family: "Poppins", sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: #444;
+      letter-spacing: 0.02em;
+      margin-top: 3px;
+    }
+    .b-lamp {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     .b-subtitle {
-      text-align:center; position:relative; z-index:2; flex-shrink:0;
-      font-family:'Poppins',sans-serif; font-size:7px; font-weight:700;
-      color:#1a1a1a; line-height:1.4; letter-spacing:.02em; text-transform:uppercase;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+      font-family: "Poppins", sans-serif;
+      font-size: 7px;
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.4;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
     }
     .b-author {
-      font-family:'Poppins',sans-serif; font-size:10px; font-weight:900;
-      color:#1a1a1a; text-align:center; position:relative; z-index:2; flex-shrink:0;
-      margin-top:6px;
+      font-family: "Poppins", sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+      color: #1a1a1a;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+      margin-top: 6px;
     }
     .b-publisher {
-      font-family:'Poppins',sans-serif; font-size:6px; font-weight:700;
-      color:#444; text-align:left; align-self:flex-start; position:relative; z-index:2;
-      margin-top:4px; letter-spacing:.05em;
+      font-family: "Poppins", sans-serif;
+      font-size: 6px;
+      font-weight: 700;
+      color: #444;
+      text-align: left;
+      align-self: flex-start;
+      position: relative;
+      z-index: 2;
+      margin-top: 4px;
+      letter-spacing: 0.05em;
     }
     .bbadge {
-      position:absolute; background:white; border-radius:12px; padding:9px 12px;
-      box-shadow:0 12px 40px rgba(0,0,0,.14); display:flex; align-items:center; gap:8px;
+      position: absolute;
+      background: white;
+      border-radius: 12px;
+      padding: 9px 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .bbadge.b1 { bottom:-14px; right:-26px; animation:flt 4s ease-in-out infinite; }
-    .bbadge.b2 { top:8px; right:-34px; animation:flt 4s ease-in-out 2s infinite; }
-    .bbicon { font-size:18px; }
-    .bbnum   { font-size:12px; font-weight:800; color:var(--dw-dark); display:block; letter-spacing:-.03em; line-height:1.1; }
-    .bblabel { font-size:9px; color:var(--dw-muted); display:block; }
+    .bbadge.b1 {
+      bottom: -14px;
+      right: -26px;
+      animation: flt 4s ease-in-out infinite;
+    }
+    .bbadge.b2 {
+      top: 8px;
+      right: -34px;
+      animation: flt 4s ease-in-out 2s infinite;
+    }
+    .bbicon {
+      font-size: 18px;
+    }
+    .bbnum {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--dw-dark);
+      display: block;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .bblabel {
+      font-size: 9px;
+      color: var(--dw-muted);
+      display: block;
+    }
 
     /* PROGRESS */
-    .prog { background:var(--dw-dark); border-bottom:1px solid rgba(255,255,255,.08); padding:14px 60px; position:sticky; top:64px; z-index:90; }
-    .progin { max-width:900px; margin:0 auto; display:flex; align-items:center; gap:14px; }
-    .proglabel { font-size:11px; font-weight:700; color:rgba(255,255,255,.5); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
-    .progbg { flex:1; height:4px; background:rgba(255,255,255,.12); border-radius:100px; overflow:hidden; }
-    .progfill { height:100%; background:linear-gradient(to right,#888,var(--dw-accent)); border-radius:100px; width:0%; transition:width .3s; }
-    .progpct { font-size:12px; font-weight:700; color:var(--dw-accent); min-width:34px; text-align:right; }
+    .prog {
+      background: var(--dw-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 60px;
+      position: sticky;
+      top: 64px;
+      z-index: 90;
+    }
+    .progin {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .proglabel {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .progbg {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 100px;
+      overflow: hidden;
+    }
+    .progfill {
+      height: 100%;
+      background: linear-gradient(to right, #888, var(--dw-accent));
+      border-radius: 100px;
+      width: 0%;
+      transition: width 0.3s;
+    }
+    .progpct {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--dw-accent);
+      min-width: 34px;
+      text-align: right;
+    }
 
     /* TOC */
-    .toc { background:var(--dw-dark); padding:60px; }
-    .tocin { max-width:900px; margin:0 auto; }
-    .slabel { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.45); margin-bottom:12px; display:flex; align-items:center; gap:10px; }
-    .slabel::after { content:''; display:inline-block; width:24px; height:2px; background:currentColor; opacity:.4; border-radius:2px; }
-    .stitle { font-size:clamp(24px,3.5vw,38px); font-weight:900; letter-spacing:-.04em; line-height:1.05; color:white; margin-bottom:28px; }
-    .stitle span { color:var(--dw-accent); }
-    .tocgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
-    .toccard { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:16px; text-decoration:none; color:inherit; transition:all .25s; display:flex; flex-direction:column; gap:5px; }
-    .toccard:hover { background:rgba(255,255,255,.1); transform:translateY(-2px); border-color:rgba(245,197,24,.3); }
-    .tnum { font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--dw-accent); opacity:.7; }
-    .toccard h4 { font-size:13px; font-weight:700; color:white; letter-spacing:-.02em; line-height:1.3; }
-    .toccard p { font-size:12px; font-weight:300; color:rgba(255,255,255,.4); line-height:1.5; }
-    .tarr { font-size:12px; color:rgba(245,197,24,.8); font-weight:600; margin-top:auto; }
+    .toc {
+      background: var(--dw-dark);
+      padding: 60px;
+    }
+    .tocin {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .slabel {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .slabel::after {
+      content: "";
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: currentColor;
+      opacity: 0.4;
+      border-radius: 2px;
+    }
+    .stitle {
+      font-size: clamp(24px, 3.5vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: white;
+      margin-bottom: 28px;
+    }
+    .stitle span {
+      color: var(--dw-accent);
+    }
+    .tocgrid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .toccard {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .toccard:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+      border-color: rgba(245, 197, 24, 0.3);
+    }
+    .tnum {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dw-accent);
+      opacity: 0.7;
+    }
+    .toccard h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+    .toccard p {
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.4);
+      line-height: 1.5;
+    }
+    .tarr {
+      font-size: 12px;
+      color: rgba(245, 197, 24, 0.8);
+      font-weight: 600;
+      margin-top: auto;
+    }
 
     /* CONTENT */
-    .cwrap { max-width:900px; margin:0 auto; padding:60px 60px 80px; }
-    .chapter { margin-bottom:72px; scroll-margin-top:130px; }
-    .chhead { display:flex; align-items:flex-start; gap:16px; margin-bottom:24px; padding-bottom:20px; border-bottom:2px solid var(--dw-card); }
-    .chicon { font-size:32px; line-height:1; flex-shrink:0; }
-    .chnum { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--dw-muted); opacity:.6; margin-bottom:3px; }
-    .chtitle { font-size:clamp(18px,2.8vw,26px); font-weight:900; letter-spacing:-.04em; color:var(--dw-dark); line-height:1.2; }
-    .intro { font-size:16px; font-weight:300; color:var(--dw-muted); line-height:1.8; margin-bottom:24px; padding:16px 20px; background:var(--dw-card); border-left:3px solid var(--dw-dark); border-radius:0 12px 12px 0; }
-    .chapter p { font-size:15px; font-weight:300; color:var(--dw-muted); line-height:1.8; margin-bottom:16px; }
-    .chapter p strong { font-weight:700; color:var(--dw-dark); }
-    .chapter p em { color:var(--dw-mid); font-style:normal; font-weight:600; }
+    .cwrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 60px 80px;
+    }
+    .chapter {
+      margin-bottom: 72px;
+      scroll-margin-top: 130px;
+    }
+    .chhead {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--dw-card);
+    }
+    .chicon {
+      font-size: 32px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .chnum {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dw-muted);
+      opacity: 0.6;
+      margin-bottom: 3px;
+    }
+    .chtitle {
+      font-size: clamp(18px, 2.8vw, 26px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--dw-dark);
+      line-height: 1.2;
+    }
+    .intro {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--dw-muted);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      padding: 16px 20px;
+      background: var(--dw-card);
+      border-left: 3px solid var(--dw-dark);
+      border-radius: 0 12px 12px 0;
+    }
+    .chapter p {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--dw-muted);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .chapter p strong {
+      font-weight: 700;
+      color: var(--dw-dark);
+    }
+    .chapter p em {
+      color: var(--dw-mid);
+      font-style: normal;
+      font-weight: 600;
+    }
 
     /* Insight box */
-    .ins { background:linear-gradient(135deg,#f0f0f8,#e8e8f4); border:1px solid rgba(26,26,46,.1); border-radius:14px; padding:20px 24px; margin:20px 0; display:flex; gap:14px; align-items:flex-start; }
-    .insicon { font-size:20px; flex-shrink:0; margin-top:2px; }
-    .instext { font-size:15px; font-weight:400; color:var(--dw-dark); line-height:1.7; }
-    .instext strong { font-weight:700; }
+    .ins {
+      background: linear-gradient(135deg, #f0f0f8, #e8e8f4);
+      border: 1px solid rgba(26, 26, 46, 0.1);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin: 20px 0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .insicon {
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .instext {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--dw-dark);
+      line-height: 1.7;
+    }
+    .instext strong {
+      font-weight: 700;
+    }
 
     /* Formula — dark */
-    .formula { background:var(--dw-dark); border-radius:14px; padding:20px 26px; margin:20px 0; text-align:center; }
-    .formula p { font-size:16px; font-weight:700; color:white; letter-spacing:-.02em; line-height:1.5; margin:0; }
-    .formula p span { color:var(--dw-accent); }
+    .formula {
+      background: var(--dw-dark);
+      border-radius: 14px;
+      padding: 20px 26px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    .formula p {
+      font-size: 16px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.02em;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .formula p span {
+      color: var(--dw-accent);
+    }
 
     /* Quote */
-    .quote { border-left:4px solid var(--dw-accent); padding:16px 22px; margin:20px 0; background:rgba(245,197,24,.06); border-radius:0 12px 12px 0; }
-    .quote p { font-size:17px; font-weight:600; color:var(--dw-dark); letter-spacing:-.03em; line-height:1.5; margin:0; font-style:italic; }
-    .quote cite { display:block; margin-top:6px; font-size:12px; color:var(--dw-muted); font-style:normal; font-weight:400; }
+    .quote {
+      border-left: 4px solid var(--dw-accent);
+      padding: 16px 22px;
+      margin: 20px 0;
+      background: rgba(245, 197, 24, 0.06);
+      border-radius: 0 12px 12px 0;
+    }
+    .quote p {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--dw-dark);
+      letter-spacing: -0.03em;
+      line-height: 1.5;
+      margin: 0;
+      font-style: italic;
+    }
+    .quote cite {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--dw-muted);
+      font-style: normal;
+      font-weight: 400;
+    }
 
     /* Warning */
-    .warn { background:#fffbea; border:1px solid rgba(245,197,24,.4); border-radius:14px; padding:18px 22px; margin:18px 0; display:flex; gap:12px; }
-    .warn .wicon { font-size:20px; flex-shrink:0; }
-    .warn p { font-size:14px; font-weight:400; color:#5a4800; line-height:1.65; margin:0; }
-    .warn p strong { font-weight:700; }
+    .warn {
+      background: #fffbea;
+      border: 1px solid rgba(245, 197, 24, 0.4);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin: 18px 0;
+      display: flex;
+      gap: 12px;
+    }
+    .warn .wicon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .warn p {
+      font-size: 14px;
+      font-weight: 400;
+      color: #5a4800;
+      line-height: 1.65;
+      margin: 0;
+    }
+    .warn p strong {
+      font-weight: 700;
+    }
 
     /* Grids */
-    .g2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0; }
-    .g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:18px 0; }
-    .g4 { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:12px; margin:18px 0; }
-    .card { background:var(--dw-card); border-radius:12px; padding:16px; border:1px solid rgba(0,0,0,.06); }
-    .card .chead { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
-    .card .cicon { font-size:17px; }
-    .card .ctitle { font-size:13px; font-weight:700; color:var(--dw-dark); }
-    .card p { font-size:13px; font-weight:300; color:var(--dw-muted); line-height:1.6; margin:0; }
+    .g2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .g3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .g4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .card {
+      background: var(--dw-card);
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    .card .chead {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card .cicon {
+      font-size: 17px;
+    }
+    .card .ctitle {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--dw-dark);
+    }
+    .card p {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--dw-muted);
+      line-height: 1.6;
+      margin: 0;
+    }
 
     /* Four Rules */
-    .rules { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0; }
-    .rule { border-radius:14px; padding:22px; border:1px solid transparent; }
-    .rule.r1 { background:linear-gradient(135deg,#1a1a2e,#2d2d44); border-color:rgba(255,255,255,.08); }
-    .rule.r2 { background:linear-gradient(135deg,#2d2d44,#1a1a2e); border-color:rgba(245,197,24,.2); }
-    .rule.r3 { background:linear-gradient(135deg,#1a2e1a,#2d442d); border-color:rgba(255,255,255,.08); }
-    .rule.r4 { background:linear-gradient(135deg,#2e1a1a,#441a1a); border-color:rgba(255,255,255,.08); }
-    .rnum { font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.4); margin-bottom:8px; }
-    .ricon { font-size:28px; margin-bottom:8px; display:block; }
-    .rule h4 { font-size:16px; font-weight:800; color:white; letter-spacing:-.03em; margin-bottom:6px; }
-    .rule h4 span { color:var(--dw-accent); }
-    .rule p { font-size:13px; font-weight:300; color:rgba(255,255,255,.6); line-height:1.6; margin:0; }
-    .rex { font-size:11px; font-weight:600; color:var(--dw-accent); margin-top:10px; display:block; opacity:.8; }
+    .rules {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .rule {
+      border-radius: 14px;
+      padding: 22px;
+      border: 1px solid transparent;
+    }
+    .rule.r1 {
+      background: linear-gradient(135deg, #1a1a2e, #2d2d44);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    .rule.r2 {
+      background: linear-gradient(135deg, #2d2d44, #1a1a2e);
+      border-color: rgba(245, 197, 24, 0.2);
+    }
+    .rule.r3 {
+      background: linear-gradient(135deg, #1a2e1a, #2d442d);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    .rule.r4 {
+      background: linear-gradient(135deg, #2e1a1a, #441a1a);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    .rnum {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 8px;
+    }
+    .ricon {
+      font-size: 28px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .rule h4 {
+      font-size: 16px;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+    .rule h4 span {
+      color: var(--dw-accent);
+    }
+    .rule p {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .rex {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dw-accent);
+      margin-top: 10px;
+      display: block;
+      opacity: 0.8;
+    }
 
     /* Steps */
-    .steps { display:flex; flex-direction:column; gap:10px; margin:18px 0; }
-    .step { display:flex; gap:14px; align-items:flex-start; }
-    .stepn { width:28px; height:28px; border-radius:50%; background:var(--dw-dark); color:white; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0; }
-    .stepc strong { font-size:14px; font-weight:700; color:var(--dw-dark); display:block; margin-bottom:3px; padding-top:3px; }
-    .stepc p { font-size:13px; font-weight:300; color:var(--dw-muted); line-height:1.6; margin:0; }
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .stepn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--dw-dark);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .stepc strong {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dw-dark);
+      display: block;
+      margin-bottom: 3px;
+      padding-top: 3px;
+    }
+    .stepc p {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--dw-muted);
+      line-height: 1.6;
+      margin: 0;
+    }
 
     /* Compare */
-    .cmp2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0; }
-    .cmpbox { border-radius:12px; padding:18px; }
-    .cmpbox.bad  { background:#fff1f2; border:1px solid #fecdd3; }
-    .cmpbox.good { background:#f0f8f0; border:1px solid rgba(26,90,26,.2); }
-    .cmpbox.dark { background:var(--dw-dark); border:1px solid rgba(255,255,255,.1); }
-    .cmplabel { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px; display:block; }
-    .cmpbox.bad  .cmplabel { color:#e11d48; }
-    .cmpbox.good .cmplabel { color:#166534; }
-    .cmpbox.dark .cmplabel { color:var(--dw-accent); }
-    .cmpbox ul { list-style:none; display:flex; flex-direction:column; gap:7px; }
-    .cmpbox ul li { font-size:13px; font-weight:300; display:flex; gap:7px; line-height:1.5; }
-    .cmpbox.bad  ul li { color:var(--dw-muted); }
-    .cmpbox.good ul li { color:var(--dw-muted); }
-    .cmpbox.dark ul li { color:rgba(255,255,255,.65); }
-    .cmpbox ul li::before { content:'•'; font-weight:700; flex-shrink:0; }
-    .cmpbox.bad  ul li::before { color:#e11d48; }
-    .cmpbox.good ul li::before { color:#16a34a; }
-    .cmpbox.dark ul li::before { color:var(--dw-accent); }
+    .cmp2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .cmpbox {
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .cmpbox.bad {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+    }
+    .cmpbox.good {
+      background: #f0f8f0;
+      border: 1px solid rgba(26, 90, 26, 0.2);
+    }
+    .cmpbox.dark {
+      background: var(--dw-dark);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .cmplabel {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .cmpbox.bad .cmplabel {
+      color: #e11d48;
+    }
+    .cmpbox.good .cmplabel {
+      color: #166534;
+    }
+    .cmpbox.dark .cmplabel {
+      color: var(--dw-accent);
+    }
+    .cmpbox ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .cmpbox ul li {
+      font-size: 13px;
+      font-weight: 300;
+      display: flex;
+      gap: 7px;
+      line-height: 1.5;
+    }
+    .cmpbox.bad ul li {
+      color: var(--dw-muted);
+    }
+    .cmpbox.good ul li {
+      color: var(--dw-muted);
+    }
+    .cmpbox.dark ul li {
+      color: rgba(255, 255, 255, 0.65);
+    }
+    .cmpbox ul li::before {
+      content: "•";
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .cmpbox.bad ul li::before {
+      color: #e11d48;
+    }
+    .cmpbox.good ul li::before {
+      color: #16a34a;
+    }
+    .cmpbox.dark ul li::before {
+      color: var(--dw-accent);
+    }
 
     /* Table */
-    .tbl { width:100%; border-collapse:collapse; margin:18px 0; border-radius:12px; overflow:hidden; }
-    .tbl th { background:var(--dw-dark); color:white; padding:10px 14px; font-size:12px; font-weight:700; text-align:left; }
-    .tbl td { padding:10px 14px; font-size:13px; color:var(--dw-muted); border-bottom:1px solid rgba(0,0,0,.06); font-weight:300; }
-    .tbl tr:nth-child(even) td { background:var(--dw-card); }
-    .tbl tr:last-child td { border-bottom:none; }
-    .tbl td strong { color:var(--dw-dark); font-weight:600; }
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .tbl th {
+      background: var(--dw-dark);
+      color: white;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+    }
+    .tbl td {
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--dw-muted);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      font-weight: 300;
+    }
+    .tbl tr:nth-child(even) td {
+      background: var(--dw-card);
+    }
+    .tbl tr:last-child td {
+      border-bottom: none;
+    }
+    .tbl td strong {
+      color: var(--dw-dark);
+      font-weight: 600;
+    }
 
     /* Subsection */
-    .subsec { margin:28px 0 14px; }
-    .subsec h3 { font-size:17px; font-weight:800; color:var(--dw-dark); letter-spacing:-.03em; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
-    .subsec h3 .sicon { font-size:18px; }
+    .subsec {
+      margin: 28px 0 14px;
+    }
+    .subsec h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--dw-dark);
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .subsec h3 .sicon {
+      font-size: 18px;
+    }
 
     /* Pills */
-    .pills { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
-    .pill { background:var(--dw-card); border:1px solid rgba(26,26,46,.12); border-radius:100px; padding:6px 14px; font-size:13px; color:var(--dw-dark); font-weight:500; }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .pill {
+      background: var(--dw-card);
+      border: 1px solid rgba(26, 26, 46, 0.12);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 13px;
+      color: var(--dw-dark);
+      font-weight: 500;
+    }
 
     /* Takeaways */
-    .tk { background:var(--dw-dark); padding:70px 60px; }
-    .tkin { max-width:900px; margin:0 auto; }
-    .tkgrid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-top:32px; }
-    .tkcard { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:20px; transition:all .25s; }
-    .tkcard:hover { background:rgba(255,255,255,.1); transform:translateY(-2px); border-color:rgba(245,197,24,.3); }
-    .tkicon { font-size:24px; margin-bottom:10px; display:block; }
-    .tkcard h4 { font-size:14px; font-weight:700; color:white; letter-spacing:-.02em; margin-bottom:6px; line-height:1.3; }
-    .tkcard p { font-size:12px; font-weight:300; color:rgba(255,255,255,.5); line-height:1.65; margin:0; }
+    .tk {
+      background: var(--dw-dark);
+      padding: 70px 60px;
+    }
+    .tkin {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .tkgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .tkcard {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 20px;
+      transition: all 0.25s;
+    }
+    .tkcard:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-2px);
+      border-color: rgba(245, 197, 24, 0.3);
+    }
+    .tkicon {
+      font-size: 24px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .tkcard h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .tkcard p {
+      font-size: 12px;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.65;
+      margin: 0;
+    }
 
     /* CTA */
-    .cta { background:linear-gradient(140deg,#f5f5fa,#eeeeee); padding:70px 60px; text-align:center; }
-    .ctain { max-width:520px; margin:0 auto; }
-    .ctasub { font-size:15px; font-weight:300; color:var(--dw-muted); line-height:1.65; margin-bottom:28px; }
-    .ctabtns { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
-    .btnp { background:var(--dw-dark); color:white; padding:13px 28px; border-radius:100px; font-size:14px; font-weight:600; text-decoration:none; transition:all .25s; display:inline-block; }
-    .btnp:hover { background:var(--dw-mid); transform:translateY(-2px); box-shadow:0 12px 40px rgba(26,26,46,.35); }
-    .btns { background:white; color:var(--dw-dark); padding:13px 28px; border-radius:100px; font-size:14px; font-weight:500; text-decoration:none; transition:all .25s; display:inline-block; border:1.5px solid rgba(0,0,0,.12); }
-    .btns:hover { border-color:var(--dw-dark); transform:translateY(-2px); }
-    .cta-slabel { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--dw-muted); margin-bottom:12px; display:flex; align-items:center; justify-content:center; gap:10px; }
-    .cta-title { font-size:clamp(24px,3.5vw,38px); font-weight:900; letter-spacing:-.04em; line-height:1.05; color:var(--dw-dark); margin-bottom:16px; }
-    .cta-title span { color:var(--dw-accent); filter:brightness(.8); }
+    .cta {
+      background: linear-gradient(140deg, #f5f5fa, #eeeeee);
+      padding: 70px 60px;
+      text-align: center;
+    }
+    .ctain {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .ctasub {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--dw-muted);
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+    .ctabtns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btnp {
+      background: var(--dw-dark);
+      color: white;
+      padding: 13px 28px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s;
+      display: inline-block;
+    }
+    .btnp:hover {
+      background: var(--dw-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(26, 26, 46, 0.35);
+    }
+    .btns {
+      background: white;
+      color: var(--dw-dark);
+      padding: 13px 28px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.25s;
+      display: inline-block;
+      border: 1.5px solid rgba(0, 0, 0, 0.12);
+    }
+    .btns:hover {
+      border-color: var(--dw-dark);
+      transform: translateY(-2px);
+    }
+    .cta-slabel {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dw-muted);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .cta-title {
+      font-size: clamp(24px, 3.5vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: var(--dw-dark);
+      margin-bottom: 16px;
+    }
+    .cta-title span {
+      color: var(--dw-accent);
+      filter: brightness(0.8);
+    }
 
     /* Footer */
-    footer { background:var(--dw-dark); padding:34px 60px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
-    .flogo { font-size:17px; font-weight:800; color:white; text-decoration:none; letter-spacing:-.04em; }
-    .flogo span { color:var(--dw-accent); }
-    .fcopy { font-size:13px; color:rgba(255,255,255,.35); }
-    .fback { font-size:14px; font-weight:500; color:rgba(255,255,255,.55); text-decoration:none; transition:color .2s; }
-    .fback:hover { color:var(--dw-accent); }
-
-    @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
-    @keyframes flt { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
-
-    @media(max-width:900px){
-      .hero { grid-template-columns:1fr; padding:88px 24px 36px; text-align:center; }
-      .hdesc { max-width:100%; }
-      .hmeta { justify-content:center; }
-      .book-col { display:none; }
-      .prog { padding:13px 24px; }
-      .toc { padding:44px 24px; }
-      .tocgrid { grid-template-columns:1fr 1fr; }
-      .cwrap { padding:44px 24px 60px; }
-      .rules,.g2,.g3,.g4,.cmp2,.tkgrid { grid-template-columns:1fr 1fr; }
-      .tk { padding:56px 24px; }
-      .cta { padding:56px 24px; }
-      footer { padding:28px 24px; flex-direction:column; text-align:center; }
+    footer {
+      background: var(--dw-dark);
+      padding: 34px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
     }
-    @media(max-width:560px){
-      .tocgrid,.rules,.g2,.g3,.g4,.cmp2,.tkgrid { grid-template-columns:1fr; }
+    .flogo {
+      font-size: 17px;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+      letter-spacing: -0.04em;
+    }
+    .flogo span {
+      color: var(--dw-accent);
+    }
+    .fcopy {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.35);
+    }
+    .fback {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .fback:hover {
+      color: var(--dw-accent);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes flt {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 88px 24px 36px;
+        text-align: center;
+      }
+      .hdesc {
+        max-width: 100%;
+      }
+      .hmeta {
+        justify-content: center;
+      }
+      .book-col {
+        display: none;
+      }
+      .prog {
+        padding: 13px 24px;
+      }
+      .toc {
+        padding: 44px 24px;
+      }
+      .tocgrid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .cwrap {
+        padding: 44px 24px 60px;
+      }
+      .rules,
+      .g2,
+      .g3,
+      .g4,
+      .cmp2,
+      .tkgrid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .tk {
+        padding: 56px 24px;
+      }
+      .cta {
+        padding: 56px 24px;
+      }
+      footer {
+        padding: 28px 24px;
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+    @media (max-width: 560px) {
+      .tocgrid,
+      .rules,
+      .g2,
+      .g3,
+      .g4,
+      .cmp2,
+      .tkgrid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 
@@ -297,9 +1142,13 @@ import NavBook from '../components/NavBook.astro';
   <section class="hero">
     <div>
       <div class="htag">💡 Resumen completo · Brian Exequiel</div>
-      <h1>Céntrate<br><span>(Deep Work)</span></h1>
+      <h1>Céntrate<br /><span>(Deep Work)</span></h1>
       <p class="hauth">Cal Newport · Productividad & Trabajo cognitivo</p>
-      <p class="hdesc">Las cuatro reglas para desarrollar la capacidad de concentrarte profundamente y triunfar en la economía del conocimiento, donde la distracción es la norma.</p>
+      <p class="hdesc">
+        Las cuatro reglas para desarrollar la capacidad de concentrarte
+        profundamente y triunfar en la economía del conocimiento, donde la
+        distracción es la norma.
+      </p>
       <div class="hmeta">
         <span class="chip">⏱ 25 min de lectura</span>
         <span class="chip">📖 4 reglas clave</span>
@@ -308,14 +1157,16 @@ import NavBook from '../components/NavBook.astro';
     </div>
     <div class="book-col">
       <div class="bwrap">
-        <div class="book3d-hero"
-             onmouseover="this.style.transform='rotateY(-10deg) rotateX(2deg)'"
-             onmouseout="this.style.transform='rotateY(-25deg) rotateX(4deg)'">
+        <div
+          class="book3d-hero"
+          onmouseover="this.style.transform='rotateY(-10deg) rotateX(2deg)'"
+          onmouseout="this.style.transform='rotateY(-25deg) rotateX(4deg)'"
+        >
           <div class="bspine"></div>
           <div class="bfront">
             <!-- Bestseller badge -->
             <div class="b-bestseller">
-              <span>BEST<br/>SELLER<br/>INTER<br/>NACIO<br/>NAL</span>
+              <span>BEST<br />SELLER<br />INTER<br />NACIO<br />NAL</span>
             </div>
             <!-- Title -->
             <div class="b-title-block">
@@ -324,34 +1175,94 @@ import NavBook from '../components/NavBook.astro';
             </div>
             <!-- Lamp illustration -->
             <div class="b-lamp">
-              <svg width="130" height="108" viewBox="0 0 130 108" style="overflow:visible;">
+              <svg
+                width="130"
+                height="108"
+                viewBox="0 0 130 108"
+                style="overflow:visible;"
+              >
                 <!-- Light cone -->
-                <polygon points="38,50 92,50 108,95 22,95" fill="#ffe066" opacity="0.9"/>
+                <polygon
+                  points="38,50 92,50 108,95 22,95"
+                  fill="#ffe066"
+                  opacity="0.9"
+                >
+                </polygon>
                 <!-- Lamp head dark -->
-                <ellipse cx="65" cy="45" rx="32" ry="11" fill="#1a1a2e"/>
-                <rect x="33" y="36" width="64" height="12" rx="6" fill="#1a1a2e"/>
+                <ellipse cx="65" cy="45" rx="32" ry="11" fill="#1a1a2e">
+                </ellipse>
+                <rect
+                  x="33"
+                  y="36"
+                  width="64"
+                  height="12"
+                  rx="6"
+                  fill="#1a1a2e"
+                >
+                </rect>
                 <!-- Arm 1 -->
-                <line x1="97" y1="42" x2="114" y2="65" stroke="#1a1a2e" stroke-width="6.5" stroke-linecap="round"/>
+                <line
+                  x1="97"
+                  y1="42"
+                  x2="114"
+                  y2="65"
+                  stroke="#1a1a2e"
+                  stroke-width="6.5"
+                  stroke-linecap="round"
+                >
+                </line>
                 <!-- Elbow -->
-                <circle cx="114" cy="65" r="5" fill="#1a1a2e"/>
+                <circle cx="114" cy="65" r="5" fill="#1a1a2e"></circle>
                 <!-- Arm 2 -->
-                <line x1="114" y1="65" x2="105" y2="97" stroke="#1a1a2e" stroke-width="6.5" stroke-linecap="round"/>
+                <line
+                  x1="114"
+                  y1="65"
+                  x2="105"
+                  y2="97"
+                  stroke="#1a1a2e"
+                  stroke-width="6.5"
+                  stroke-linecap="round"
+                >
+                </line>
                 <!-- Base joint -->
-                <circle cx="105" cy="97" r="5.5" fill="#1a1a2e"/>
+                <circle cx="105" cy="97" r="5.5" fill="#1a1a2e"></circle>
                 <!-- Base -->
-                <rect x="86" y="100" width="38" height="8" rx="4" fill="#1a1a2e"/>
+                <rect
+                  x="86"
+                  y="100"
+                  width="38"
+                  height="8"
+                  rx="4"
+                  fill="#1a1a2e"
+                >
+                </rect>
               </svg>
             </div>
             <!-- Subtitle text -->
-            <div class="b-subtitle">LAS CUATRO REGLAS<br/>PARA EL ÉXITO<br/>EN LA ERA DE LA<br/>DISTRACCIÓN</div>
+            <div class="b-subtitle">
+              LAS CUATRO REGLAS<br />PARA EL ÉXITO<br />EN LA ERA DE LA<br
+              />DISTRACCIÓN
+            </div>
             <!-- Author -->
             <div class="b-author">Cal Newport</div>
             <div class="b-publisher">■ PENÍNSULA</div>
           </div>
         </div>
         <!-- Floating badges -->
-        <div class="bbadge b1"><span class="bbicon">🎯</span><div><span class="bbnum">Deep Work</span><span class="bblabel">= ventaja competitiva</span></div></div>
-        <div class="bbadge b2"><span class="bbicon">📵</span><div><span class="bbnum">4 reglas</span><span class="bblabel">de concentración</span></div></div>
+        <div class="bbadge b1">
+          <span class="bbicon">🎯</span><div>
+            <span class="bbnum">Deep Work</span><span class="bblabel">
+              = ventaja competitiva
+            </span>
+          </div>
+        </div>
+        <div class="bbadge b2">
+          <span class="bbicon">📵</span><div>
+            <span class="bbnum">4 reglas</span><span class="bblabel">
+              de concentración
+            </span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -371,254 +1282,942 @@ import NavBook from '../components/NavBook.astro';
       <div class="slabel reveal">Contenido</div>
       <h2 class="stitle reveal">Lo que vas a <span>aprender</span></h2>
       <div class="tocgrid">
-        <a href="#c1" class="toccard reveal"><span class="tnum">Parte 1</span><h4>El Deep Work es valioso</h4><p>Por qué concentrarte profundamente es la habilidad más importante de la economía del conocimiento.</p><span class="tarr">Leer →</span></a>
-        <a href="#c2" class="toccard reveal"><span class="tnum">Parte 1</span><h4>El Deep Work es raro</h4><p>Por qué la mayoría trabaja en modo superficial sin saberlo y qué lo causa.</p><span class="tarr">Leer →</span></a>
-        <a href="#c3" class="toccard reveal"><span class="tnum">Parte 1</span><h4>El Deep Work es significativo</h4><p>La conexión entre concentración profunda, Flow y una vida con propósito.</p><span class="tarr">Leer →</span></a>
-        <a href="#r1" class="toccard reveal"><span class="tnum">Regla 1</span><h4>Trabajá profundamente</h4><p>Las 4 filosofías del Deep Work y cómo diseñar tu ritmo de trabajo profundo.</p><span class="tarr">Leer →</span></a>
-        <a href="#r2" class="toccard reveal"><span class="tnum">Regla 2</span><h4>Abrazá el aburrimiento</h4><p>Entrenar la concentración fuera del trabajo y romper la adicción a la estimulación.</p><span class="tarr">Leer →</span></a>
-        <a href="#r3" class="toccard reveal"><span class="tnum">Regla 3</span><h4>Abandoná las redes sociales</h4><p>El método del artesano para evaluar herramientas y los mitos de las redes.</p><span class="tarr">Leer →</span></a>
-        <a href="#r4" class="toccard reveal"><span class="tnum">Regla 4</span><h4>Eliminá lo superficial</h4><p>Programación profunda del día, presupuesto de trabajo superficial y email minimalista.</p><span class="tarr">Leer →</span></a>
-        <a href="#conclusión" class="toccard reveal"><span class="tnum">Conclusión</span><h4>El Deep Work como filosofía de vida</h4><p>Construir una vida de trabajo con sentido a través de la concentración deliberada.</p><span class="tarr">Leer →</span></a>
+        <a href="#c1" class="toccard reveal">
+          <span class="tnum">Parte 1</span><h4>El Deep Work es valioso</h4><p>
+            Por qué concentrarte profundamente es la habilidad más importante de
+            la economía del conocimiento.
+          </p><span class="tarr">Leer →</span>
+        </a>
+        <a href="#c2" class="toccard reveal">
+          <span class="tnum">Parte 1</span><h4>El Deep Work es raro</h4><p>
+            Por qué la mayoría trabaja en modo superficial sin saberlo y qué lo
+            causa.
+          </p><span class="tarr">Leer →</span>
+        </a>
+        <a href="#c3" class="toccard reveal">
+          <span class="tnum">Parte 1</span><h4>
+            El Deep Work es significativo
+          </h4><p>
+            La conexión entre concentración profunda, Flow y una vida con
+            propósito.
+          </p><span class="tarr">Leer →</span>
+        </a>
+        <a href="#r1" class="toccard reveal">
+          <span class="tnum">Regla 1</span><h4>Trabajá profundamente</h4><p>
+            Las 4 filosofías del Deep Work y cómo diseñar tu ritmo de trabajo
+            profundo.
+          </p><span class="tarr">Leer →</span>
+        </a>
+        <a href="#r2" class="toccard reveal">
+          <span class="tnum">Regla 2</span><h4>Abrazá el aburrimiento</h4><p>
+            Entrenar la concentración fuera del trabajo y romper la adicción a
+            la estimulación.
+          </p><span class="tarr">Leer →</span>
+        </a>
+        <a href="#r3" class="toccard reveal">
+          <span class="tnum">Regla 3</span><h4>
+            Abandoná las redes sociales
+          </h4><p>
+            El método del artesano para evaluar herramientas y los mitos de las
+            redes.
+          </p><span class="tarr">Leer →</span>
+        </a>
+        <a href="#r4" class="toccard reveal">
+          <span class="tnum">Regla 4</span><h4>Eliminá lo superficial</h4><p>
+            Programación profunda del día, presupuesto de trabajo superficial y
+            email minimalista.
+          </p><span class="tarr">Leer →</span>
+        </a>
+        <a href="#conclusión" class="toccard reveal">
+          <span class="tnum">Conclusión</span><h4>
+            El Deep Work como filosofía de vida
+          </h4><p>
+            Construir una vida de trabajo con sentido a través de la
+            concentración deliberada.
+          </p><span class="tarr">Leer →</span>
+        </a>
       </div>
     </div>
   </div>
 
   <!-- CONTENT -->
   <div class="cwrap">
-
     <!-- PARTE 1A -->
     <div class="chapter" id="c1">
-      <div class="chhead reveal"><span class="chicon">💎</span><div><div class="chnum">Parte 1 — La Idea</div><h2 class="chtitle">El Deep Work es valioso</h2></div></div>
-      <p class="intro reveal">Vivimos en una economía del conocimiento donde dos tipos de trabajadores prosperarán: los que pueden <strong>dominar cosas difíciles rápidamente</strong> y los que pueden <strong>producir al más alto nivel</strong>. Ambas habilidades dependen de una sola capacidad: el Deep Work.</p>
+      <div class="chhead reveal">
+        <span class="chicon">💎</span><div>
+          <div class="chnum">Parte 1 — La Idea</div><h2 class="chtitle">
+            El Deep Work es valioso
+          </h2>
+        </div>
+      </div>
+      <p class="intro reveal">
+        Vivimos en una economía del conocimiento donde dos tipos de trabajadores
+        prosperarán: los que pueden <strong>
+          dominar cosas difíciles rápidamente
+        </strong> y los que pueden <strong>producir al más alto nivel</strong>.
+        Ambas habilidades dependen de una sola capacidad: el Deep Work.
+      </p>
 
-      <div class="subsec reveal"><h3><span class="sicon">📊</span> ¿Qué es el Deep Work?</h3></div>
-      <div class="formula reveal"><p>Deep Work = actividad profesional de alta exigencia cognitiva realizada en <span>total concentración y sin distracciones</span></p></div>
-
-      <div class="g2 reveal">
-        <div class="cmpbox bad"><span class="cmplabel">❌ Shallow Work (trabajo superficial)</span><ul><li>Responder emails</li><li>Reuniones sin agenda clara</li><li>Tareas administrativas simples</li><li>Revisar redes sociales "para el trabajo"</li><li>No crea nuevo valor real</li></ul></div>
-        <div class="cmpbox good"><span class="cmplabel">✅ Deep Work (trabajo profundo)</span><ul><li>Escribir código complejo</li><li>Analizar datos y sacar conclusiones</li><li>Crear contenido original de alto valor</li><li>Aprender habilidades difíciles</li><li>Crea valor difícil de replicar</li></ul></div>
+      <div class="subsec reveal">
+        <h3><span class="sicon">📊</span> ¿Qué es el Deep Work?</h3>
+      </div>
+      <div class="formula reveal">
+        <p>
+          Deep Work = actividad profesional de alta exigencia cognitiva
+          realizada en <span>total concentración y sin distracciones</span>
+        </p>
       </div>
 
-      <div class="subsec reveal"><h3><span class="sicon">🚀</span> Los dos tipos de trabajadores que van a prosperar</h3></div>
       <div class="g2 reveal">
-        <div class="card"><div class="chead"><span class="cicon">⚡</span><span class="ctitle">Aprendices rápidos</span></div><p>Pueden dominar cosas difíciles rápidamente. En un mundo donde la tecnología cambia constantemente, quien aprende más rápido gana. Esto requiere concentración profunda.</p></div>
-        <div class="card"><div class="chead"><span class="cicon">🏆</span><span class="ctitle">Productores de élite</span></div><p>Pueden producir en cantidad y calidad. No es solo trabajar mucho — es producir resultados excepcionales que otros no pueden replicar fácilmente.</p></div>
+        <div class="cmpbox bad">
+          <span class="cmplabel">❌ Shallow Work (trabajo superficial)</span><ul
+          >
+            <li>Responder emails</li><li>Reuniones sin agenda clara</li><li>
+              Tareas administrativas simples
+            </li><li>Revisar redes sociales "para el trabajo"</li><li>
+              No crea nuevo valor real
+            </li>
+          </ul>
+        </div>
+        <div class="cmpbox good">
+          <span class="cmplabel">✅ Deep Work (trabajo profundo)</span><ul>
+            <li>Escribir código complejo</li><li>
+              Analizar datos y sacar conclusiones
+            </li><li>Crear contenido original de alto valor</li><li>
+              Aprender habilidades difíciles
+            </li><li>Crea valor difícil de replicar</li>
+          </ul>
+        </div>
       </div>
 
-      <div class="formula reveal"><p>Alto rendimiento = <span>tiempo de trabajo profundo × intensidad de concentración</span></p></div>
+      <div class="subsec reveal">
+        <h3>
+          <span class="sicon">🚀</span> Los dos tipos de trabajadores que van a prosperar
+        </h3>
+      </div>
+      <div class="g2 reveal">
+        <div class="card">
+          <div class="chead">
+            <span class="cicon">⚡</span><span class="ctitle">
+              Aprendices rápidos
+            </span>
+          </div><p>
+            Pueden dominar cosas difíciles rápidamente. En un mundo donde la
+            tecnología cambia constantemente, quien aprende más rápido gana.
+            Esto requiere concentración profunda.
+          </p>
+        </div>
+        <div class="card">
+          <div class="chead">
+            <span class="cicon">🏆</span><span class="ctitle">
+              Productores de élite
+            </span>
+          </div><p>
+            Pueden producir en cantidad y calidad. No es solo trabajar mucho —
+            es producir resultados excepcionales que otros no pueden replicar
+            fácilmente.
+          </p>
+        </div>
+      </div>
 
-      <div class="ins reveal"><span class="insicon">🧠</span><p class="instext"><strong>El ejemplo de Carl Jung:</strong> Mientras Freud respondía cartas y atendía pacientes todo el día, Jung construyó una torre en Bollingen sin electricidad ni agua corriente donde se retiraba a pensar profundamente. Jung fue quien produjo ideas que cambiaron la psicología moderna. La diferencia: profundidad deliberada.</p></div>
+      <div class="formula reveal">
+        <p>
+          Alto rendimiento = <span>
+            tiempo de trabajo profundo × intensidad de concentración
+          </span>
+        </p>
+      </div>
 
-      <div class="quote reveal"><p>"La capacidad de realizar Deep Work es cada vez más rara exactamente cuando se vuelve más valiosa en nuestra economía."</p><cite>— Cal Newport</cite></div>
+      <div class="ins reveal">
+        <span class="insicon">🧠</span><p class="instext">
+          <strong>El ejemplo de Carl Jung:</strong> Mientras Freud respondía cartas
+          y atendía pacientes todo el día, Jung construyó una torre en Bollingen sin
+          electricidad ni agua corriente donde se retiraba a pensar profundamente.
+          Jung fue quien produjo ideas que cambiaron la psicología moderna. La diferencia:
+          profundidad deliberada.
+        </p>
+      </div>
+
+      <div class="quote reveal">
+        <p>
+          "La capacidad de realizar Deep Work es cada vez más rara exactamente
+          cuando se vuelve más valiosa en nuestra economía."
+        </p><cite>— Cal Newport</cite>
+      </div>
     </div>
 
     <!-- PARTE 1B -->
     <div class="chapter" id="c2">
-      <div class="chhead reveal"><span class="chicon">📵</span><div><div class="chnum">Parte 1 — La Idea (continuación)</div><h2 class="chtitle">El Deep Work es raro</h2></div></div>
-      <p class="intro reveal">A pesar de ser tan valioso, el Deep Work es cada vez más escaso en los lugares de trabajo modernos. Las empresas y trabajadores se mueven hacia la distracción constante sin darse cuenta del costo.</p>
+      <div class="chhead reveal">
+        <span class="chicon">📵</span><div>
+          <div class="chnum">Parte 1 — La Idea (continuación)</div><h2
+            class="chtitle"
+          >
+            El Deep Work es raro
+          </h2>
+        </div>
+      </div>
+      <p class="intro reveal">
+        A pesar de ser tan valioso, el Deep Work es cada vez más escaso en los
+        lugares de trabajo modernos. Las empresas y trabajadores se mueven hacia
+        la distracción constante sin darse cuenta del costo.
+      </p>
 
-      <div class="subsec reveal"><h3><span class="sicon">📱</span> Las fuerzas que destruyen la profundidad</h3></div>
+      <div class="subsec reveal">
+        <h3>
+          <span class="sicon">📱</span> Las fuerzas que destruyen la profundidad
+        </h3>
+      </div>
       <div class="g3 reveal">
-        <div class="card"><div class="chead"><span class="cicon">💬</span><span class="ctitle">La métrica de la ocupación</span></div><p>Sin evidencia clara de productividad, las empresas usan la "apariencia de productividad": estar siempre disponible y visible = trabajar mucho.</p></div>
-        <div class="card"><div class="chead"><span class="cicon">📡</span><span class="ctitle">La mente de red</span></div><p>La idea de que siempre estar conectado es inherentemente positivo. Slack, email, Twitter en tiempo real. Cada notificación destruye un bloque de concentración.</p></div>
-        <div class="card"><div class="chead"><span class="cicon">🏢</span><span class="ctitle">Open office plan</span></div><p>Los espacios abiertos facilitan la "colaboración espontánea" pero hacen imposible la concentración profunda. La distracción está diseñada dentro del ambiente de trabajo.</p></div>
+        <div class="card">
+          <div class="chead">
+            <span class="cicon">💬</span><span class="ctitle">
+              La métrica de la ocupación
+            </span>
+          </div><p>
+            Sin evidencia clara de productividad, las empresas usan la
+            "apariencia de productividad": estar siempre disponible y visible =
+            trabajar mucho.
+          </p>
+        </div>
+        <div class="card">
+          <div class="chead">
+            <span class="cicon">📡</span><span class="ctitle">
+              La mente de red
+            </span>
+          </div><p>
+            La idea de que siempre estar conectado es inherentemente positivo.
+            Slack, email, Twitter en tiempo real. Cada notificación destruye un
+            bloque de concentración.
+          </p>
+        </div>
+        <div class="card">
+          <div class="chead">
+            <span class="cicon">🏢</span><span class="ctitle">
+              Open office plan
+            </span>
+          </div><p>
+            Los espacios abiertos facilitan la "colaboración espontánea" pero
+            hacen imposible la concentración profunda. La distracción está
+            diseñada dentro del ambiente de trabajo.
+          </p>
+        </div>
       </div>
 
-      <div class="ins reveal"><span class="insicon">💸</span><p class="instext"><strong>El costo invisible:</strong> Cada vez que una interrupción te saca del trabajo profundo, tu cerebro necesita entre 15 y 23 minutos para volver al mismo nivel de concentración. Si recibís 10 interrupciones al día, podés perder hasta 3-4 horas de trabajo cognitivo real sin siquiera notarlo.</p></div>
+      <div class="ins reveal">
+        <span class="insicon">💸</span><p class="instext">
+          <strong>El costo invisible:</strong> Cada vez que una interrupción te saca
+          del trabajo profundo, tu cerebro necesita entre 15 y 23 minutos para volver
+          al mismo nivel de concentración. Si recibís 10 interrupciones al día, podés
+          perder hasta 3-4 horas de trabajo cognitivo real sin siquiera notarlo.
+        </p>
+      </div>
 
-      <div class="warn reveal"><span class="wicon">⚠️</span><p><strong>La paradoja del conocimiento:</strong> Las empresas invierten millones en contratar talentos cognitivos pero luego crean ambientes de trabajo que hacen imposible usar ese talento al máximo. Es como contratar al mejor chef del mundo y darle una cocina sin fuego.</p></div>
+      <div class="warn reveal">
+        <span class="wicon">⚠️</span><p>
+          <strong>La paradoja del conocimiento:</strong> Las empresas invierten millones
+          en contratar talentos cognitivos pero luego crean ambientes de trabajo que
+          hacen imposible usar ese talento al máximo. Es como contratar al mejor chef
+          del mundo y darle una cocina sin fuego.
+        </p>
+      </div>
 
-      <div class="quote reveal"><p>"La distracción constante se disfraza de colaboración y conectividad. El costo es invisible pero enorme."</p><cite>— Cal Newport</cite></div>
+      <div class="quote reveal">
+        <p>
+          "La distracción constante se disfraza de colaboración y conectividad.
+          El costo es invisible pero enorme."
+        </p><cite>— Cal Newport</cite>
+      </div>
     </div>
 
     <!-- PARTE 1C -->
     <div class="chapter" id="c3">
-      <div class="chhead reveal"><span class="chicon">🌊</span><div><div class="chnum">Parte 1 — La Idea (continuación)</div><h2 class="chtitle">El Deep Work es significativo</h2></div></div>
-      <p class="intro reveal">Más allá de la productividad, el trabajo profundo tiene un beneficio más importante: te hace sentir que tu trabajo tiene sentido. El Deep Work es la forma en que los seres humanos florecen en el trabajo cognitivo.</p>
+      <div class="chhead reveal">
+        <span class="chicon">🌊</span><div>
+          <div class="chnum">Parte 1 — La Idea (continuación)</div><h2
+            class="chtitle"
+          >
+            El Deep Work es significativo
+          </h2>
+        </div>
+      </div>
+      <p class="intro reveal">
+        Más allá de la productividad, el trabajo profundo tiene un beneficio más
+        importante: te hace sentir que tu trabajo tiene sentido. El Deep Work es
+        la forma en que los seres humanos florecen en el trabajo cognitivo.
+      </p>
 
-      <div class="subsec reveal"><h3><span class="sicon">🧠</span> La perspectiva neurológica</h3></div>
-      <p class="reveal">Tu cerebro construye tu percepción de la vida a partir de aquello en lo que enfocás tu atención. Si pasás el día en email y redes sociales, tu mente procesa ese caos como tu experiencia de trabajo. Si pasás el día creando cosas difíciles con concentración total, tu mente experimenta <strong>dominio, progreso y propósito.</strong></p>
+      <div class="subsec reveal">
+        <h3><span class="sicon">🧠</span> La perspectiva neurológica</h3>
+      </div>
+      <p class="reveal">
+        Tu cerebro construye tu percepción de la vida a partir de aquello en lo
+        que enfocás tu atención. Si pasás el día en email y redes sociales, tu
+        mente procesa ese caos como tu experiencia de trabajo. Si pasás el día
+        creando cosas difíciles con concentración total, tu mente experimenta <strong
+        >
+          dominio, progreso y propósito.
+        </strong>
+      </p>
 
-      <div class="subsec reveal"><h3><span class="sicon">🌊</span> El estado de Flow</h3></div>
-      <div class="ins reveal"><span class="insicon">✨</span><p class="instext"><strong>Csikszentmihalyi descubrió:</strong> Los mejores momentos de la vida humana ocurren cuando una persona estira voluntariamente su cuerpo o mente hasta el límite en un esfuerzo voluntario para lograr algo difícil y que vale la pena. El Deep Work es la condición necesaria para entrar en Flow constantemente.</p></div>
-
-      <div class="subsec reveal"><h3><span class="sicon">🎨</span> La perspectiva del artesano</h3></div>
-      <p class="reveal">El filósofo Hubert Dreyfus y el sociólogo Sean Kelly en <em>All Things Shining</em> argumentan que podemos encontrar el sagrado en lo mundano a través del <strong>craftsman approach</strong>: el esfuerzo deliberado y sostenido para dominar algo difícil.</p>
-
-      <div class="g2 reveal">
-        <div class="card"><div class="chead"><span class="cicon">🪑</span><span class="ctitle">Ejemplo: El carpintero</span></div><p>Un carpintero que trabaja profundamente — eligiendo la madera, trabajando la superficie, puliendo los detalles — encuentra significado en el proceso mismo. La profundidad crea el significado.</p></div>
-        <div class="card"><div class="chead"><span class="cicon">💻</span><span class="ctitle">Ejemplo: El programador</span></div><p>Un programador que se sumerge profundamente en resolver un problema complejo no es solo más productivo — experimenta Flow, dominio y satisfacción que el trabajo superficial nunca puede dar.</p></div>
+      <div class="subsec reveal">
+        <h3><span class="sicon">🌊</span> El estado de Flow</h3>
+      </div>
+      <div class="ins reveal">
+        <span class="insicon">✨</span><p class="instext">
+          <strong>Csikszentmihalyi descubrió:</strong> Los mejores momentos de la
+          vida humana ocurren cuando una persona estira voluntariamente su cuerpo
+          o mente hasta el límite en un esfuerzo voluntario para lograr algo difícil
+          y que vale la pena. El Deep Work es la condición necesaria para entrar en
+          Flow constantemente.
+        </p>
       </div>
 
-      <div class="formula reveal"><p>Trabajo profundo + maestría + esfuerzo deliberado = <span>vida con sentido y significado</span></p></div>
+      <div class="subsec reveal">
+        <h3><span class="sicon">🎨</span> La perspectiva del artesano</h3>
+      </div>
+      <p class="reveal">
+        El filósofo Hubert Dreyfus y el sociólogo Sean Kelly en <em>
+          All Things Shining
+        </em> argumentan que podemos encontrar el sagrado en lo mundano a través del
+        <strong>craftsman approach</strong>: el esfuerzo deliberado y sostenido
+        para dominar algo difícil.
+      </p>
+
+      <div class="g2 reveal">
+        <div class="card">
+          <div class="chead">
+            <span class="cicon">🪑</span><span class="ctitle">
+              Ejemplo: El carpintero
+            </span>
+          </div><p>
+            Un carpintero que trabaja profundamente — eligiendo la madera,
+            trabajando la superficie, puliendo los detalles — encuentra
+            significado en el proceso mismo. La profundidad crea el significado.
+          </p>
+        </div>
+        <div class="card">
+          <div class="chead">
+            <span class="cicon">💻</span><span class="ctitle">
+              Ejemplo: El programador
+            </span>
+          </div><p>
+            Un programador que se sumerge profundamente en resolver un problema
+            complejo no es solo más productivo — experimenta Flow, dominio y
+            satisfacción que el trabajo superficial nunca puede dar.
+          </p>
+        </div>
+      </div>
+
+      <div class="formula reveal">
+        <p>
+          Trabajo profundo + maestría + esfuerzo deliberado = <span>
+            vida con sentido y significado
+          </span>
+        </p>
+      </div>
     </div>
 
     <!-- REGLA 1 -->
     <div class="chapter" id="r1">
-      <div class="chhead reveal"><span class="chicon">🏛️</span><div><div class="chnum">Parte 2 — Las Reglas</div><h2 class="chtitle">Regla 1: Trabajá profundamente</h2></div></div>
-      <p class="intro reveal">La buena noticia es que no podés depender de la fuerza de voluntad para trabajar profundamente. La fuerza de voluntad se agota. Necesitás <strong>rituales y rutinas</strong> que hagan que el trabajo profundo ocurra de manera sistemática.</p>
+      <div class="chhead reveal">
+        <span class="chicon">🏛️</span><div>
+          <div class="chnum">Parte 2 — Las Reglas</div><h2 class="chtitle">
+            Regla 1: Trabajá profundamente
+          </h2>
+        </div>
+      </div>
+      <p class="intro reveal">
+        La buena noticia es que no podés depender de la fuerza de voluntad para
+        trabajar profundamente. La fuerza de voluntad se agota. Necesitás <strong
+        >
+          rituales y rutinas
+        </strong> que hagan que el trabajo profundo ocurra de manera sistemática.
+      </p>
 
-      <div class="subsec reveal"><h3><span class="sicon">🗓️</span> Las 4 filosofías del Deep Work</h3></div>
+      <div class="subsec reveal">
+        <h3><span class="sicon">🗓️</span> Las 4 filosofías del Deep Work</h3>
+      </div>
       <div class="rules reveal">
         <div class="rule r1">
           <span class="rnum">Filosofía 1</span>
           <span class="ricon">🏔️</span>
           <h4>Modo <span>Monástico</span></h4>
-          <p>Eliminar o minimizar radicalmente las obligaciones superficiales. Trabajar en aislamiento casi total.</p>
-          <span class="rex">Para quién: escritores, académicos, investigadores. Ej: Donald Knuth no tiene email desde 1990.</span>
+          <p>
+            Eliminar o minimizar radicalmente las obligaciones superficiales.
+            Trabajar en aislamiento casi total.
+          </p>
+          <span class="rex">
+            Para quién: escritores, académicos, investigadores. Ej: Donald Knuth
+            no tiene email desde 1990.
+          </span>
         </div>
         <div class="rule r2">
           <span class="rnum">Filosofía 2</span>
           <span class="ricon">📅</span>
           <h4>Modo <span>Bimodal</span></h4>
-          <p>Dividir el tiempo entre períodos dedicados al Deep Work y períodos abiertos al resto.</p>
-          <span class="rex">Para quién: profesionales que también necesitan colaborar. Ej: Carl Jung — meses en la torre, meses en Zurich.</span>
+          <p>
+            Dividir el tiempo entre períodos dedicados al Deep Work y períodos
+            abiertos al resto.
+          </p>
+          <span class="rex">
+            Para quién: profesionales que también necesitan colaborar. Ej: Carl
+            Jung — meses en la torre, meses en Zurich.
+          </span>
         </div>
         <div class="rule r3">
           <span class="rnum">Filosofía 3</span>
           <span class="ricon">🌅</span>
           <h4>Modo <span>Rítmico</span></h4>
-          <p>Crear un hábito diario de Deep Work a la misma hora todos los días. La más accesible para la mayoría.</p>
-          <span class="rex">Para quién: la mayoría de los trabajadores del conocimiento. Ej: 4 horas de trabajo profundo cada mañana antes de revisar email.</span>
+          <p>
+            Crear un hábito diario de Deep Work a la misma hora todos los días.
+            La más accesible para la mayoría.
+          </p>
+          <span class="rex">
+            Para quién: la mayoría de los trabajadores del conocimiento. Ej: 4
+            horas de trabajo profundo cada mañana antes de revisar email.
+          </span>
         </div>
         <div class="rule r4">
           <span class="rnum">Filosofía 4</span>
           <span class="ricon">⚡</span>
           <h4>Modo <span>Periodístico</span></h4>
-          <p>Trabajar profundamente en cualquier hueco de tiempo disponible. Requiere práctica.</p>
-          <span class="rex">Para quién: personas con agendas caóticas que ya tienen mucha experiencia con el Deep Work.</span>
+          <p>
+            Trabajar profundamente en cualquier hueco de tiempo disponible.
+            Requiere práctica.
+          </p>
+          <span class="rex">
+            Para quién: personas con agendas caóticas que ya tienen mucha
+            experiencia con el Deep Work.
+          </span>
         </div>
       </div>
 
-      <div class="subsec reveal"><h3><span class="sicon">🔧</span> Diseñá tu ritual de Deep Work</h3></div>
+      <div class="subsec reveal">
+        <h3><span class="sicon">🔧</span> Diseñá tu ritual de Deep Work</h3>
+      </div>
       <div class="steps reveal">
-        <div class="step"><div class="stepn">1</div><div class="stepc"><strong>¿Dónde y cuándo?</strong><p>Elegí un lugar dedicado o siempre el mismo lugar. Definí la duración exacta: "Trabajaré de 8 a 12 todos los días en mi oficina con la puerta cerrada."</p></div></div>
-        <div class="step"><div class="stepn">2</div><div class="stepc"><strong>¿Cómo vas a trabajar?</strong><p>Define reglas. ¿Internet permitido? ¿Teléfono? ¿Cuántas palabras/líneas de código por hora como métrica?</p></div></div>
-        <div class="step"><div class="stepn">3</div><div class="stepc"><strong>Cómo apoyar tu trabajo</strong><p>Café, comida, música. Resolvé las necesidades antes de empezar para no interrumpirte.</p></div></div>
+        <div class="step">
+          <div class="stepn">1</div><div class="stepc">
+            <strong>¿Dónde y cuándo?</strong><p>
+              Elegí un lugar dedicado o siempre el mismo lugar. Definí la
+              duración exacta: "Trabajaré de 8 a 12 todos los días en mi oficina
+              con la puerta cerrada."
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="stepn">2</div><div class="stepc">
+            <strong>¿Cómo vas a trabajar?</strong><p>
+              Define reglas. ¿Internet permitido? ¿Teléfono? ¿Cuántas
+              palabras/líneas de código por hora como métrica?
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="stepn">3</div><div class="stepc">
+            <strong>Cómo apoyar tu trabajo</strong><p>
+              Café, comida, música. Resolvé las necesidades antes de empezar
+              para no interrumpirte.
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div class="subsec reveal"><h3><span class="sicon">🤝</span> El hub-and-spoke y la colaboración profunda</h3></div>
-      <p class="reveal">Newport aclara que el Deep Work no significa aislamiento total. El modelo ideal combina <strong>espacios de concentración</strong> con <strong>espacios de colaboración</strong>. Bell Labs tenía pasillos largos diseñados para encuentros casuales, pero también oficinas privadas para trabajo profundo. El Deep Work se combina con interacción estratégica, no con distracción constante.</p>
+      <div class="subsec reveal">
+        <h3>
+          <span class="sicon">🤝</span> El hub-and-spoke y la colaboración profunda
+        </h3>
+      </div>
+      <p class="reveal">
+        Newport aclara que el Deep Work no significa aislamiento total. El
+        modelo ideal combina <strong>espacios de concentración</strong> con <strong
+        >
+          espacios de colaboración
+        </strong>. Bell Labs tenía pasillos largos diseñados para encuentros
+        casuales, pero también oficinas privadas para trabajo profundo. El Deep
+        Work se combina con interacción estratégica, no con distracción
+        constante.
+      </p>
 
-      <div class="ins reveal"><span class="insicon">🎯</span><p class="instext"><strong>El Grand Gesture:</strong> A veces necesitás un gesto grande para señalizar seriedad. J.K. Rowling, bloqueada en el Harry Potter final, se fue a vivir al Hotel Balmoral de Edimburgo (el más lujoso de la ciudad) hasta terminarlo. Bill Gates hacía sus "Think Weeks" dos veces al año: una semana solo en una cabaña sin familia ni empleados. El gesto eleva el costo psicológico de abandonar.</p></div>
+      <div class="ins reveal">
+        <span class="insicon">🎯</span><p class="instext">
+          <strong>El Grand Gesture:</strong> A veces necesitás un gesto grande para
+          señalizar seriedad. J.K. Rowling, bloqueada en el Harry Potter final, se
+          fue a vivir al Hotel Balmoral de Edimburgo (el más lujoso de la ciudad)
+          hasta terminarlo. Bill Gates hacía sus "Think Weeks" dos veces al año: una
+          semana solo en una cabaña sin familia ni empleados. El gesto eleva el costo
+          psicológico de abandonar.
+        </p>
+      </div>
 
-      <div class="subsec reveal"><h3><span class="sicon">📏</span> La ley de Lazo Medible</h3></div>
-      <div class="formula reveal"><p>Horas de Deep Work × Intensidad = <span>Resultados de élite</span></p></div>
-      <p class="reveal">Newport propone llevar un <strong>marcador de horas de Deep Work</strong>: un cuaderno o app donde anotás cada día cuántas horas de trabajo realmente profundo completaste. El objetivo para la mayoría: llegar a 4 horas diarias de Deep Work genuino.</p>
+      <div class="subsec reveal">
+        <h3><span class="sicon">📏</span> La ley de Lazo Medible</h3>
+      </div>
+      <div class="formula reveal">
+        <p>
+          Horas de Deep Work × Intensidad = <span>Resultados de élite</span>
+        </p>
+      </div>
+      <p class="reveal">
+        Newport propone llevar un <strong>
+          marcador de horas de Deep Work
+        </strong>: un cuaderno o app donde anotás cada día cuántas horas de
+        trabajo realmente profundo completaste. El objetivo para la mayoría:
+        llegar a 4 horas diarias de Deep Work genuino.
+      </p>
 
-      <div class="quote reveal"><p>"Una vida bien vivida requiere actividades que demanden el uso máximo de tus capacidades."</p><cite>— Cal Newport</cite></div>
+      <div class="quote reveal">
+        <p>
+          "Una vida bien vivida requiere actividades que demanden el uso máximo
+          de tus capacidades."
+        </p><cite>— Cal Newport</cite>
+      </div>
     </div>
 
     <!-- REGLA 2 -->
     <div class="chapter" id="r2">
-      <div class="chhead reveal"><span class="chicon">🥱</span><div><div class="chnum">Regla 2</div><h2 class="chtitle">Abrazá el aburrimiento</h2></div></div>
-      <p class="intro reveal">No alcanza con tener tiempo para el Deep Work si tu cerebro está entrenado para la distracción. Si cada vez que tenés 30 segundos libres abrís Instagram, estás entrenando tu mente para <strong>no poder concentrarse</strong>. La concentración es un músculo que se atrofia.</p>
+      <div class="chhead reveal">
+        <span class="chicon">🥱</span><div>
+          <div class="chnum">Regla 2</div><h2 class="chtitle">
+            Abrazá el aburrimiento
+          </h2>
+        </div>
+      </div>
+      <p class="intro reveal">
+        No alcanza con tener tiempo para el Deep Work si tu cerebro está
+        entrenado para la distracción. Si cada vez que tenés 30 segundos libres
+        abrís Instagram, estás entrenando tu mente para <strong>
+          no poder concentrarse
+        </strong>. La concentración es un músculo que se atrofia.
+      </p>
 
-      <div class="subsec reveal"><h3><span class="sicon">🧠</span> El problema de la estimulación constante</h3></div>
+      <div class="subsec reveal">
+        <h3>
+          <span class="sicon">🧠</span> El problema de la estimulación constante
+        </h3>
+      </div>
       <div class="g2 reveal">
-        <div class="cmpbox bad"><span class="cmplabel">❌ Cerebro adicto a la estimulación</span><ul><li>Chequea el celular cada 2 minutos</li><li>No puede esperar en silencio</li><li>Se aburre en 30 segundos sin contenido</li><li>Cuando intenta trabajar profundamente → falla</li></ul></div>
-        <div class="cmpbox good"><span class="cmplabel">✅ Cerebro entrenado para el foco</span><ul><li>Puede sostener concentración 90-120 min</li><li>Tolera el aburrimiento sin ansiedad</li><li>Retoma el foco rápido tras interrupciones</li><li>Produce trabajo de alta calidad consistentemente</li></ul></div>
+        <div class="cmpbox bad">
+          <span class="cmplabel">❌ Cerebro adicto a la estimulación</span><ul>
+            <li>Chequea el celular cada 2 minutos</li><li>
+              No puede esperar en silencio
+            </li><li>Se aburre en 30 segundos sin contenido</li><li>
+              Cuando intenta trabajar profundamente → falla
+            </li>
+          </ul>
+        </div>
+        <div class="cmpbox good">
+          <span class="cmplabel">✅ Cerebro entrenado para el foco</span><ul>
+            <li>Puede sostener concentración 90-120 min</li><li>
+              Tolera el aburrimiento sin ansiedad
+            </li><li>Retoma el foco rápido tras interrupciones</li><li>
+              Produce trabajo de alta calidad consistentemente
+            </li>
+          </ul>
+        </div>
       </div>
 
-      <div class="ins reveal"><span class="insicon">💪</span><p class="instext"><strong>La práctica de la concentración:</strong> Newport propone programar tus momentos de uso de internet en lugar de programar tus momentos de desconexión. Si necesitás algo online, anotalo y esperá al próximo bloque de internet permitido. Esto entrena la tolerancia al deseo de distraerte.</p></div>
+      <div class="ins reveal">
+        <span class="insicon">💪</span><p class="instext">
+          <strong>La práctica de la concentración:</strong> Newport propone programar
+          tus momentos de uso de internet en lugar de programar tus momentos de desconexión.
+          Si necesitás algo online, anotalo y esperá al próximo bloque de internet
+          permitido. Esto entrena la tolerancia al deseo de distraerte.
+        </p>
+      </div>
 
-      <div class="subsec reveal"><h3><span class="sicon">🧘</span> Meditación productiva</h3></div>
-      <p class="reveal">Cuando hagas algo físico que no requiera atención mental (caminar, hacer ejercicio, ducharte) utilizá ese tiempo para pensar profundamente en un problema cognitivo difícil. Identifica las variables del problema, trabaja en él mentalmente, y llevalo de nuevo al frente de tu mente cada vez que tu atención divague.</p>
+      <div class="subsec reveal">
+        <h3><span class="sicon">🧘</span> Meditación productiva</h3>
+      </div>
+      <p class="reveal">
+        Cuando hagas algo físico que no requiera atención mental (caminar, hacer
+        ejercicio, ducharte) utilizá ese tiempo para pensar profundamente en un
+        problema cognitivo difícil. Identifica las variables del problema,
+        trabaja en él mentalmente, y llevalo de nuevo al frente de tu mente cada
+        vez que tu atención divague.
+      </p>
 
-      <div class="subsec reveal"><h3><span class="sicon">🃏</span> Memorizar una baraja de cartas</h3></div>
-      <p class="reveal">Newport sugiere literalmente aprender a memorizar una baraja de cartas barajada usando el <em>método de loci</em> (palacio mental). No por la habilidad en sí, sino porque este ejercicio entrena al cerebro a concentrarse con intensidad total y a manejar la atención como un recurso consciente.</p>
+      <div class="subsec reveal">
+        <h3><span class="sicon">🃏</span> Memorizar una baraja de cartas</h3>
+      </div>
+      <p class="reveal">
+        Newport sugiere literalmente aprender a memorizar una baraja de cartas
+        barajada usando el <em>método de loci</em> (palacio mental). No por la habilidad
+        en sí, sino porque este ejercicio entrena al cerebro a concentrarse con intensidad
+        total y a manejar la atención como un recurso consciente.
+      </p>
 
-      <div class="formula reveal"><p>Tolerar el aburrimiento = <span>entrenar la concentración como músculo</span></p></div>
+      <div class="formula reveal">
+        <p>
+          Tolerar el aburrimiento = <span>
+            entrenar la concentración como músculo
+          </span>
+        </p>
+      </div>
     </div>
 
     <!-- REGLA 3 -->
     <div class="chapter" id="r3">
-      <div class="chhead reveal"><span class="chicon">📵</span><div><div class="chnum">Regla 3</div><h2 class="chtitle">Abandoná las redes sociales</h2></div></div>
-      <p class="intro reveal">Este es el capítulo más controversial del libro. Newport no dice que las redes sociales son malas per se. Dice que la mayoría de la gente las usa por una razón terrible: <strong>"tiene algún beneficio"</strong>. Eso no es suficiente.</p>
+      <div class="chhead reveal">
+        <span class="chicon">📵</span><div>
+          <div class="chnum">Regla 3</div><h2 class="chtitle">
+            Abandoná las redes sociales
+          </h2>
+        </div>
+      </div>
+      <p class="intro reveal">
+        Este es el capítulo más controversial del libro. Newport no dice que las
+        redes sociales son malas per se. Dice que la mayoría de la gente las usa
+        por una razón terrible: <strong>"tiene algún beneficio"</strong>. Eso no
+        es suficiente.
+      </p>
 
-      <div class="subsec reveal"><h3><span class="sicon">🪚</span> El enfoque del artesano para evaluar herramientas</h3></div>
-      <div class="ins reveal"><span class="insicon">🔨</span><p class="instext"><strong>La metáfora del granjero:</strong> Un granjero del siglo XIX no usaba todas las herramientas disponibles. Identificaba sus metas más importantes (cosecha exitosa, ganado sano) y solo usaba herramientas que contribuían sustancialmente a esas metas. Una red social no debería usarse porque "tiene algún beneficio". Debería usarse solo si los beneficios superan sustancialmente los costos en atención y tiempo.</p></div>
-
-      <div class="subsec reveal"><h3><span class="sicon">⚖️</span> El análisis de costo-beneficio real de las redes sociales</h3></div>
-      <table class="tbl reveal">
-        <tr><th>Red Social</th><th>Beneficio potencial</th><th>Costo real en atención</th></tr>
-        <tr><td>Twitter/X</td><td>Enterarse de noticias, conexiones</td><td>Alta fragmentación de atención diaria</td></tr>
-        <tr><td>Instagram</td><td>Inspiración visual, marca personal</td><td>Horas de scroll pasivo, comparación</td></tr>
-        <tr><td>Facebook</td><td>Mantener contactos</td><td>Feed de baja calidad, tiempo extenso</td></tr>
-        <tr><td>LinkedIn</td><td>Networking profesional</td><td>Bajo si se usa con criterio y brevemente</td></tr>
-      </table>
-
-      <div class="subsec reveal"><h3><span class="sicon">🧪</span> El experimento de los 30 días</h3></div>
-      <div class="steps reveal">
-        <div class="step"><div class="stepn">1</div><div class="stepc"><strong>Identificá las redes que usás</strong><p>Lista todas tus redes y aplicaciones de entretenimiento.</p></div></div>
-        <div class="step"><div class="stepn">2</div><div class="stepc"><strong>Dejá de usarlas 30 días sin avisar</strong><p>No publiques que te vas a tomar un descanso. Simplemente dejá de usarlas.</p></div></div>
-        <div class="step"><div class="stepn">3</div><div class="stepc"><strong>Respondé honestamente estas preguntas al final</strong><p>¿Hubiera sido mejor mi trabajo si hubiera tenido acceso? ¿La gente notó que no estaba? Si la respuesta a ambas es no → eliminá la red definitivamente.</p></div></div>
+      <div class="subsec reveal">
+        <h3>
+          <span class="sicon">🪚</span> El enfoque del artesano para evaluar herramientas
+        </h3>
+      </div>
+      <div class="ins reveal">
+        <span class="insicon">🔨</span><p class="instext">
+          <strong>La metáfora del granjero:</strong> Un granjero del siglo XIX no
+          usaba todas las herramientas disponibles. Identificaba sus metas más importantes
+          (cosecha exitosa, ganado sano) y solo usaba herramientas que contribuían
+          sustancialmente a esas metas. Una red social no debería usarse porque "tiene
+          algún beneficio". Debería usarse solo si los beneficios superan sustancialmente
+          los costos en atención y tiempo.
+        </p>
       </div>
 
-      <div class="warn reveal"><span class="wicon">⚠️</span><p><strong>El mito de "estar en todas las redes para tener presencia":</strong> Newport argumenta que la escasez aumenta el valor. Si sos excelente en tu trabajo y producís contenido de alta calidad en un lugar, la gente te va a buscar. La omnipresencia mediocre en 7 redes vale menos que la excelencia enfocada en una o dos.</p></div>
+      <div class="subsec reveal">
+        <h3>
+          <span class="sicon">⚖️</span> El análisis de costo-beneficio real de las
+          redes sociales
+        </h3>
+      </div>
+      <table class="tbl reveal">
+        <tr>
+          <th>Red Social</th><th>Beneficio potencial</th><th>
+            Costo real en atención
+          </th>
+        </tr>
+        <tr>
+          <td>Twitter/X</td><td>Enterarse de noticias, conexiones</td><td>
+            Alta fragmentación de atención diaria
+          </td>
+        </tr>
+        <tr>
+          <td>Instagram</td><td>Inspiración visual, marca personal</td><td>
+            Horas de scroll pasivo, comparación
+          </td>
+        </tr>
+        <tr>
+          <td>Facebook</td><td>Mantener contactos</td><td>
+            Feed de baja calidad, tiempo extenso
+          </td>
+        </tr>
+        <tr>
+          <td>LinkedIn</td><td>Networking profesional</td><td>
+            Bajo si se usa con criterio y brevemente
+          </td>
+        </tr>
+      </table>
 
-      <div class="quote reveal"><p>"La red no te hace más interesante. Lo que te hace interesante es lo que producís cuando no estás en la red."</p><cite>— Cal Newport (parafraseado)</cite></div>
+      <div class="subsec reveal">
+        <h3><span class="sicon">🧪</span> El experimento de los 30 días</h3>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div class="stepn">1</div><div class="stepc">
+            <strong>Identificá las redes que usás</strong><p>
+              Lista todas tus redes y aplicaciones de entretenimiento.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="stepn">2</div><div class="stepc">
+            <strong>Dejá de usarlas 30 días sin avisar</strong><p>
+              No publiques que te vas a tomar un descanso. Simplemente dejá de
+              usarlas.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="stepn">3</div><div class="stepc">
+            <strong>Respondé honestamente estas preguntas al final</strong><p>
+              ¿Hubiera sido mejor mi trabajo si hubiera tenido acceso? ¿La gente
+              notó que no estaba? Si la respuesta a ambas es no → eliminá la red
+              definitivamente.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn reveal">
+        <span class="wicon">⚠️</span><p>
+          <strong>
+            El mito de "estar en todas las redes para tener presencia":
+          </strong> Newport argumenta que la escasez aumenta el valor. Si sos excelente
+          en tu trabajo y producís contenido de alta calidad en un lugar, la gente
+          te va a buscar. La omnipresencia mediocre en 7 redes vale menos que la excelencia
+          enfocada en una o dos.
+        </p>
+      </div>
+
+      <div class="quote reveal">
+        <p>
+          "La red no te hace más interesante. Lo que te hace interesante es lo
+          que producís cuando no estás en la red."
+        </p><cite>— Cal Newport (parafraseado)</cite>
+      </div>
     </div>
 
     <!-- REGLA 4 -->
     <div class="chapter" id="r4">
-      <div class="chhead reveal"><span class="chicon">🗂️</span><div><div class="chnum">Regla 4</div><h2 class="chtitle">Eliminá lo superficial</h2></div></div>
-      <p class="intro reveal">No todo el trabajo puede ser profundo. Newport no dice que elimines el trabajo superficial — dice que seas <strong>deliberado sobre cuánto le dedicás</strong>. La mayoría de los trabajadores del conocimiento dedica entre el 60-80% de su jornada a trabajo superficial. El objetivo es invertir esa proporción.</p>
+      <div class="chhead reveal">
+        <span class="chicon">🗂️</span><div>
+          <div class="chnum">Regla 4</div><h2 class="chtitle">
+            Eliminá lo superficial
+          </h2>
+        </div>
+      </div>
+      <p class="intro reveal">
+        No todo el trabajo puede ser profundo. Newport no dice que elimines el
+        trabajo superficial — dice que seas <strong>
+          deliberado sobre cuánto le dedicás
+        </strong>. La mayoría de los trabajadores del conocimiento dedica entre
+        el 60-80% de su jornada a trabajo superficial. El objetivo es invertir
+        esa proporción.
+      </p>
 
-      <div class="subsec reveal"><h3><span class="sicon">📋</span> Programación profunda del día</h3></div>
-      <p class="reveal">Al inicio de cada jornada, dividí las horas disponibles en bloques de 30 a 90 minutos y asignales tareas. No para ser rígido, sino para ser intencional. Cada hora sin plan te convierte en reactivo — respondiendo al email más reciente en lugar de avanzar en lo importante.</p>
+      <div class="subsec reveal">
+        <h3><span class="sicon">📋</span> Programación profunda del día</h3>
+      </div>
+      <p class="reveal">
+        Al inicio de cada jornada, dividí las horas disponibles en bloques de 30
+        a 90 minutos y asignales tareas. No para ser rígido, sino para ser
+        intencional. Cada hora sin plan te convierte en reactivo — respondiendo
+        al email más reciente en lugar de avanzar en lo importante.
+      </p>
 
-      <div class="ins reveal"><span class="insicon">📓</span><p class="instext"><strong>El método de la agenda dibujada:</strong> Newport dibuja una columna vertical con las horas del día en un cuaderno. Bloquea las horas de Deep Work primero, luego asigna tareas concretas al resto. Si algo interrumpe el plan, redibuja el resto del día. Al final evalúa si la jornada fue profunda o superficial.</p></div>
-
-      <div class="subsec reveal"><h3><span class="sicon">📊</span> Presupuesto de trabajo superficial</h3></div>
-      <p class="reveal">Preguntale a tu jefe (o preguntate a vos mismo si sos freelance): <strong>"¿Qué porcentaje de mi tiempo debería dedicarse a trabajo superficial?"</strong> Si la respuesta es 30-50%, tenés permiso de proteger el resto. La mayoría de los jefes, cuando se les pregunta así, entienden que menos shallow work = más valor real producido.</p>
-
-      <div class="subsec reveal"><h3><span class="sicon">📧</span> Hacerse difícil de localizar</h3></div>
-      <div class="g2 reveal">
-        <div class="card"><div class="chead"><span class="cicon">📤</span><span class="ctitle">Email de proceso definido</span></div><p>En cada respuesta, especificá el siguiente paso y cierra el loop. En vez de "¿Podemos reunirnos?" → "Propongo el martes a las 3pm, 30 minutos, agenda: X. Respondé solo si necesitás cambiar algo."</p></div>
-        <div class="card"><div class="chead"><span class="cicon">🚪</span><span class="ctitle">Filtros de entrada</span></div><p>Newport tiene en su web: "Si querés contactarme, leé esto primero" con criterios claros. No siempre responde. No es arrogancia — es proteger el recurso más valioso: su atención.</p></div>
+      <div class="ins reveal">
+        <span class="insicon">📓</span><p class="instext">
+          <strong>El método de la agenda dibujada:</strong> Newport dibuja una columna
+          vertical con las horas del día en un cuaderno. Bloquea las horas de Deep
+          Work primero, luego asigna tareas concretas al resto. Si algo interrumpe
+          el plan, redibuja el resto del día. Al final evalúa si la jornada fue profunda
+          o superficial.
+        </p>
       </div>
 
-      <div class="formula reveal"><p>Menos email + menos reuniones + más bloques profundos = <span>10x más output de valor real</span></p></div>
+      <div class="subsec reveal">
+        <h3>
+          <span class="sicon">📊</span> Presupuesto de trabajo superficial
+        </h3>
+      </div>
+      <p class="reveal">
+        Preguntale a tu jefe (o preguntate a vos mismo si sos freelance): <strong
+        >
+          "¿Qué porcentaje de mi tiempo debería dedicarse a trabajo
+          superficial?"
+        </strong> Si la respuesta es 30-50%, tenés permiso de proteger el resto. La
+        mayoría de los jefes, cuando se les pregunta así, entienden que menos shallow
+        work = más valor real producido.
+      </p>
 
-      <div class="ins reveal"><span class="insicon">🌅</span><p class="instext"><strong>El shutdown ritual:</strong> Al final de cada jornada, Newport hace un ritual de cierre: revisa todas las tareas pendientes, asegura que nada urgente se quedó sin atender y declara en voz alta "Shutdown complete." Esto permite desconectarse completamente después del trabajo — sin email de noche, sin pensamientos residuales. El descanso genuino recarga la capacidad de concentración para el día siguiente.</p></div>
+      <div class="subsec reveal">
+        <h3><span class="sicon">📧</span> Hacerse difícil de localizar</h3>
+      </div>
+      <div class="g2 reveal">
+        <div class="card">
+          <div class="chead">
+            <span class="cicon">📤</span><span class="ctitle">
+              Email de proceso definido
+            </span>
+          </div><p>
+            En cada respuesta, especificá el siguiente paso y cierra el loop. En
+            vez de "¿Podemos reunirnos?" → "Propongo el martes a las 3pm, 30
+            minutos, agenda: X. Respondé solo si necesitás cambiar algo."
+          </p>
+        </div>
+        <div class="card">
+          <div class="chead">
+            <span class="cicon">🚪</span><span class="ctitle">
+              Filtros de entrada
+            </span>
+          </div><p>
+            Newport tiene en su web: "Si querés contactarme, leé esto primero"
+            con criterios claros. No siempre responde. No es arrogancia — es
+            proteger el recurso más valioso: su atención.
+          </p>
+        </div>
+      </div>
 
-      <div class="quote reveal"><p>"Al final del día, sé capaz de decir con confianza que el tiempo que invertiste valió lo que costó."</p><cite>— Cal Newport</cite></div>
+      <div class="formula reveal">
+        <p>
+          Menos email + menos reuniones + más bloques profundos = <span>
+            10x más output de valor real
+          </span>
+        </p>
+      </div>
+
+      <div class="ins reveal">
+        <span class="insicon">🌅</span><p class="instext">
+          <strong>El shutdown ritual:</strong> Al final de cada jornada, Newport hace
+          un ritual de cierre: revisa todas las tareas pendientes, asegura que nada
+          urgente se quedó sin atender y declara en voz alta "Shutdown complete."
+          Esto permite desconectarse completamente después del trabajo — sin email
+          de noche, sin pensamientos residuales. El descanso genuino recarga la capacidad
+          de concentración para el día siguiente.
+        </p>
+      </div>
+
+      <div class="quote reveal">
+        <p>
+          "Al final del día, sé capaz de decir con confianza que el tiempo que
+          invertiste valió lo que costó."
+        </p><cite>— Cal Newport</cite>
+      </div>
     </div>
 
     <!-- CONCLUSIÓN -->
     <div class="chapter" id="conclusión">
-      <div class="chhead reveal"><span class="chicon">🌟</span><div><div class="chnum">Conclusión</div><h2 class="chtitle">El Deep Work como filosofía de vida</h2></div></div>
-      <p class="intro reveal">El Deep Work no es solo una estrategia de productividad. Es una forma de entender qué hace que una vida de trabajo valga la pena. La concentración profunda en cosas que importan es, según Newport, una de las fuentes más confiables de satisfacción y significado humano.</p>
+      <div class="chhead reveal">
+        <span class="chicon">🌟</span><div>
+          <div class="chnum">Conclusión</div><h2 class="chtitle">
+            El Deep Work como filosofía de vida
+          </h2>
+        </div>
+      </div>
+      <p class="intro reveal">
+        El Deep Work no es solo una estrategia de productividad. Es una forma de
+        entender qué hace que una vida de trabajo valga la pena. La
+        concentración profunda en cosas que importan es, según Newport, una de
+        las fuentes más confiables de satisfacción y significado humano.
+      </p>
 
       <div class="g2 reveal">
-        <div class="cmpbox bad"><span class="cmplabel">La trampa de lo superficial</span><ul><li>Siempre ocupado pero pocas cosas terminadas</li><li>Muchas reuniones, poco avance real</li><li>Sensación de correr en cámara lenta</li><li>Trabajo que cualquiera podría hacer</li><li>Al final del día: ¿qué produje hoy?</li></ul></div>
-        <div class="cmpbox good"><span class="cmplabel">La vida del trabajador profundo</span><ul><li>Pocas horas, alto impacto</li><li>Produce cosas que otros no pueden replicar</li><li>Experimenta Flow regularmente</li><li>Su trabajo tiene huella y significado</li><li>Al final del día: produje algo que importa</li></ul></div>
+        <div class="cmpbox bad">
+          <span class="cmplabel">La trampa de lo superficial</span><ul>
+            <li>Siempre ocupado pero pocas cosas terminadas</li><li>
+              Muchas reuniones, poco avance real
+            </li><li>Sensación de correr en cámara lenta</li><li>
+              Trabajo que cualquiera podría hacer
+            </li><li>Al final del día: ¿qué produje hoy?</li>
+          </ul>
+        </div>
+        <div class="cmpbox good">
+          <span class="cmplabel">La vida del trabajador profundo</span><ul>
+            <li>Pocas horas, alto impacto</li><li>
+              Produce cosas que otros no pueden replicar
+            </li><li>Experimenta Flow regularmente</li><li>
+              Su trabajo tiene huella y significado
+            </li><li>Al final del día: produje algo que importa</li>
+          </ul>
+        </div>
       </div>
 
-      <div class="formula reveal"><p>Deep Work diario + tiempo = <span>dominio, reputación y vida con propósito</span></p></div>
+      <div class="formula reveal">
+        <p>
+          Deep Work diario + tiempo = <span>
+            dominio, reputación y vida con propósito
+          </span>
+        </p>
+      </div>
 
-      <div class="quote reveal"><p>"El trabajo profundo es necesario para extraer lo mejor del intelecto humano."</p><cite>— Cal Newport</cite></div>
+      <div class="quote reveal">
+        <p>
+          "El trabajo profundo es necesario para extraer lo mejor del intelecto
+          humano."
+        </p><cite>— Cal Newport</cite>
+      </div>
     </div>
-
   </div><!-- end cwrap -->
 
   <!-- TAKEAWAYS -->
   <div class="tk">
     <div class="tkin">
       <div class="slabel reveal">Las ideas que no podés olvidar</div>
-      <h2 class="stitle reveal">10 lecciones que te van a <span>cambiar cómo trabajás</span></h2>
+      <h2 class="stitle reveal">
+        10 lecciones que te van a <span>cambiar cómo trabajás</span>
+      </h2>
       <div class="tkgrid">
-        <div class="tkcard reveal"><span class="tkicon">💎</span><h4>Deep Work = ventaja competitiva</h4><p>La capacidad de concentrarte profundamente es cada vez más rara y más valiosa. Es tu mayor activo profesional.</p></div>
-        <div class="tkcard reveal"><span class="tkicon">📵</span><h4>La distracción tiene un costo enorme</h4><p>Cada interrupción tarda 15-23 minutos en recuperarse. La distracción constante destruye silenciosamente tu potencial.</p></div>
-        <div class="tkcard reveal"><span class="tkicon">🏛️</span><h4>Necesitás rituales, no fuerza de voluntad</h4><p>La fuerza de voluntad se agota. Los rituales y rutinas hacen que el trabajo profundo ocurra sistemáticamente.</p></div>
-        <div class="tkcard reveal"><span class="tkicon">🌊</span><h4>El Deep Work genera Flow</h4><p>La concentración profunda en tareas difíciles es la condición para experimentar Flow y satisfacción genuina en el trabajo.</p></div>
-        <div class="tkcard reveal"><span class="tkicon">🥱</span><h4>Entrenate para el aburrimiento</h4><p>Si escapás al aburrimiento con el celular, atrofiás tu capacidad de concentrarte. El aburrimiento es el gimnasio del foco.</p></div>
-        <div class="tkcard reveal"><span class="tkicon">🪚</span><h4>Usá las redes con criterio artesanal</h4><p>Una herramienta se usa si su beneficio supera sustancialmente su costo. "Tiene algún beneficio" no es criterio suficiente.</p></div>
-        <div class="tkcard reveal"><span class="tkicon">📅</span><h4>Programá tu día con intención</h4><p>Sin un plan, sos reactivo. Bloqueá las horas de Deep Work primero, luego asigná el resto. Redibujá si es necesario.</p></div>
-        <div class="tkcard reveal"><span class="tkicon">📧</span><h4>Respondé emails con proceso definido</h4><p>Cada respuesta debe cerrar el loop. Reducí los intercambios necesarios especificando siguiente paso, hora y agenda.</p></div>
-        <div class="tkcard reveal"><span class="tkicon">🌅</span><h4>El shutdown ritual es obligatorio</h4><p>Desconectarte completamente al final del día recarga tu capacidad cognitiva. Sin descanso real, sin Deep Work real.</p></div>
-        <div class="tkcard reveal"><span class="tkicon">🌟</span><h4>El foco profundo da sentido</h4><p>Más allá de la productividad, el Deep Work es cómo los seres humanos florecen. La profundidad crea significado.</p></div>
+        <div class="tkcard reveal">
+          <span class="tkicon">💎</span><h4>
+            Deep Work = ventaja competitiva
+          </h4><p>
+            La capacidad de concentrarte profundamente es cada vez más rara y
+            más valiosa. Es tu mayor activo profesional.
+          </p>
+        </div>
+        <div class="tkcard reveal">
+          <span class="tkicon">📵</span><h4>
+            La distracción tiene un costo enorme
+          </h4><p>
+            Cada interrupción tarda 15-23 minutos en recuperarse. La distracción
+            constante destruye silenciosamente tu potencial.
+          </p>
+        </div>
+        <div class="tkcard reveal">
+          <span class="tkicon">🏛️</span><h4>
+            Necesitás rituales, no fuerza de voluntad
+          </h4><p>
+            La fuerza de voluntad se agota. Los rituales y rutinas hacen que el
+            trabajo profundo ocurra sistemáticamente.
+          </p>
+        </div>
+        <div class="tkcard reveal">
+          <span class="tkicon">🌊</span><h4>El Deep Work genera Flow</h4><p>
+            La concentración profunda en tareas difíciles es la condición para
+            experimentar Flow y satisfacción genuina en el trabajo.
+          </p>
+        </div>
+        <div class="tkcard reveal">
+          <span class="tkicon">🥱</span><h4>
+            Entrenate para el aburrimiento
+          </h4><p>
+            Si escapás al aburrimiento con el celular, atrofiás tu capacidad de
+            concentrarte. El aburrimiento es el gimnasio del foco.
+          </p>
+        </div>
+        <div class="tkcard reveal">
+          <span class="tkicon">🪚</span><h4>
+            Usá las redes con criterio artesanal
+          </h4><p>
+            Una herramienta se usa si su beneficio supera sustancialmente su
+            costo. "Tiene algún beneficio" no es criterio suficiente.
+          </p>
+        </div>
+        <div class="tkcard reveal">
+          <span class="tkicon">📅</span><h4>Programá tu día con intención</h4><p
+          >
+            Sin un plan, sos reactivo. Bloqueá las horas de Deep Work primero,
+            luego asigná el resto. Redibujá si es necesario.
+          </p>
+        </div>
+        <div class="tkcard reveal">
+          <span class="tkicon">📧</span><h4>
+            Respondé emails con proceso definido
+          </h4><p>
+            Cada respuesta debe cerrar el loop. Reducí los intercambios
+            necesarios especificando siguiente paso, hora y agenda.
+          </p>
+        </div>
+        <div class="tkcard reveal">
+          <span class="tkicon">🌅</span><h4>
+            El shutdown ritual es obligatorio
+          </h4><p>
+            Desconectarte completamente al final del día recarga tu capacidad
+            cognitiva. Sin descanso real, sin Deep Work real.
+          </p>
+        </div>
+        <div class="tkcard reveal">
+          <span class="tkicon">🌟</span><h4>El foco profundo da sentido</h4><p>
+            Más allá de la productividad, el Deep Work es cómo los seres humanos
+            florecen. La profundidad crea significado.
+          </p>
+        </div>
       </div>
     </div>
   </div>
@@ -628,9 +2227,18 @@ import NavBook from '../components/NavBook.astro';
     <div class="ctain">
       <div class="cta-slabel reveal">Seguí aprendiendo</div>
       <h2 class="cta-title reveal">¿Querés más <span>resúmenes?</span></h2>
-      <p class="ctasub reveal">Cada semana subo un nuevo resumen en YouTube. Ideas profundas en el formato que preferís.</p>
+      <p class="ctasub reveal">
+        Cada semana subo un nuevo resumen en YouTube. Ideas profundas en el
+        formato que preferís.
+      </p>
       <div class="ctabtns reveal">
-        <a href="https://youtube.com" target="_blank" class="btnp">Ver video en YouTube ↗</a>
+        <a
+          href="https://www.youtube.com/@soybrianexequiel"
+          target="_blank"
+          class="btnp"
+        >
+          Ver video en YouTube ↗
+        </a>
         <a href="/#resumenes" class="btns">← Ver todos los resúmenes</a>
       </div>
     </div>
@@ -638,15 +2246,21 @@ import NavBook from '../components/NavBook.astro';
 
   <footer>
     <a href="/" class="flogo">Brian Exequiel<span>.</span></a>
-    <span class="fcopy">© 2026 Brian Exequiel · Resumen completo de Céntrate (Deep Work)</span>
+    <span class="fcopy">
+      © 2026 Brian Exequiel · Resumen completo de Céntrate (Deep Work)
+    </span>
     <a href="/#resumenes" class="fback">← Volver a resúmenes</a>
   </footer>
 
   <script>
-    window.addEventListener('scroll', () => {
-      const pct = Math.round((window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100);
-      document.getElementById('pf').style.width = pct + '%';
-      document.getElementById('pp').textContent = pct + '%';
-    });
+    window.addEventListener("scroll", () => {
+      const pct = Math.round(
+        (window.scrollY /
+          (document.documentElement.scrollHeight - window.innerHeight)) *
+          100,
+      )
+      document.getElementById("pf").style.width = pct + "%"
+      document.getElementById("pp").textContent = pct + "%"
+    })
   </script>
 </BaseLayout>
